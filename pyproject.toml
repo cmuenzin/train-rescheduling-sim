@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engstellensim"
+version = "0.1.0"
+description = "Simulation of bottleneck dispatching in railway networks"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Author", email = "author@example.com"},
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pytest>=7.0.0",
+    "ortools>=9.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest-cov>=4.0.0"]
+rl = ["stable-baselines3>=2.0.0", "gymnasium>=0.28.0"]
+
+[project.urls]
+Repository = "https://github.com/user/engstellensim"
+
+[tool.setuptools]
+packages = ["engstellensim", "engstellensim.env", "engstellensim.dispatchers", "engstellensim.evaluation", "engstellensim.tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["engstellensim/tests"]
+python_files = "test_*.py"
+addopts = "-v"
