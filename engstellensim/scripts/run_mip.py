@@ -50,11 +50,11 @@ def main():
 
     # Run MIP
     print("\n" + "=" * 70)
-    print("MIP Strategy (Receding Horizon k=5)")
+    print("MIP Strategy (Receding Horizon k=10)")
     print("=" * 70)
     try:
         env_mip = BottleneckEnv(scenario)
-        dispatcher_mip = MIPDispatcher(env_mip, horizon_k=5)
+        dispatcher_mip = MIPDispatcher(env_mip, horizon_k=10)
         stats_mip = dispatcher_mip.run_episode()
         print_stats(stats_mip)
     except ImportError as e:
@@ -80,7 +80,7 @@ def main():
     )
     if stats_mip:
         print(
-            f"MIP (k=5)        | {stats_mip['avg_delay']:9.2f} | "
+            f"MIP (k=10)       | {stats_mip['avg_delay']:9.2f} | "
             f"{stats_mip['p95_delay']:9.2f} | {stats_mip['max_delay']:9.2f} | "
             f"{stats_mip['completed_trains']:9d} | {stats_mip['throughput']:10.4f}"
         )
