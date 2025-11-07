@@ -173,7 +173,7 @@ class TestBottleneckOccupancy:
         env.step(action=0)
 
         # Try to dispatch second train while bottleneck is occupied
-        with pytest.raises(ValueError, match="Bottleneck is occupied"):
+        with pytest.raises(ValueError, match="is occupied"):
             env.step(action=1)
 
 

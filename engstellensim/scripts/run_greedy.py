@@ -12,7 +12,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from engstellensim.env.scenario import create_simple_scenario
+from engstellensim.env.scenario import create_simple_scenario, create_realistic_scenario
 from engstellensim.env.core_env import BottleneckEnv
 from engstellensim.dispatchers.greedy import GreedyDispatcher
 
@@ -23,12 +23,21 @@ def main():
     print("Greedy Dispatching Simulation")
     print("=" * 70)
 
-    # Create scenario
-    scenario = create_simple_scenario(num_trains=15, seed=42)
+    # Create scenario (realistic: with congestion from station backpressure)
+    scenario = create_realistic_scenario(
+        num_trains=15, 
+        bottleneck_travel_time=2,
+        station_capacity=3,  # Small station to cause backpressure into engstelle!
+        seed=42
+    )
     print(f"\nScenario: {len(scenario.trains)} trains")
     print(f"  - Time horizon: {scenario.time_horizon} steps")
-    print(f"  - Bottleneck travel time: {scenario.bottleneck.travel_time} steps")
-    print(f"  - Bottleneck safety margin: {scenario.bottleneck.safety_margin} steps")
+    print(f"  - Bottlenecks: {len(scenario.bottlenecks)}")
+    print(f"    * BN0 (Engstelle): Cap={scenario.bottlenecks[0].capacity}, Travel={scenario.bottlenecks[0].travel_time}")
+    print(f"    * BN1 (Bahnhof): Cap={scenario.bottlenecks[1].capacity} ← Limited capacity causes backpressure")
+    print(f"  - Links: {len(scenario.links)}")
+    print(f"  - Dispatcher acts on: BN0 (Engstelle) only")
+
 
     # Run FCFS strategy
     print("\n" + "=" * 70)

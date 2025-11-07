@@ -88,34 +88,57 @@ Kein Realnetz, kein SUMO, kein Flatland. Fokus: methodisch sauberes, fiktives, e
 
 ---
 
-### Phase 3 – MIP-basierte Dispatching-Strategie (SOLL)
+### Phase 3 – Realistic Scenario mit Rückstau & Policy-Vergleich (ABGESCHLOSSEN)
 
 **Aufgaben**
-- Kurzhorizont-Optimierung:
-  - Formuliere ein Slot-Zuweisungsproblem für wartende Züge (z.B. in den nächsten X Zeitschritten).
-  - Implementierung in `mip_dispatcher.py` mit OR-Tools oder HiGHS.
-- Integration in `run_mip.py`.
+- Szenario entwickeln, in dem Policies tatsächliche Unterschiede machen:
+  - Dichte Zugankünfte (1-3 Schritte Abstand) → Konkurrenz
+  - Variable Deadlines (tight vs. loose) → FCFS vs EDD divergieren
+  - Begrenzte Bahnhof-Kapazität (Cap=3) → Rückstau in die Engstelle
+- `create_realistic_scenario()` mit konfigurierbarer Station-Kapazität
+- Vergleich: FCFS vs EDD auf identischen Szenarien
 
-**DoD**
-- MIP-Strategie läuft auf demselben Environment.
-- Vergleich MIP vs. Heuristik anhand identischer Szenarien und Seeds.
+**DoD** ✅
+- FCFS und EDD zeigen messbare Performance-Unterschiede
+- EDD ist ~15% besser (Avg Delay, P95, Max)
+- Beide Strategien bewältigen alle 15 Züge ohne Fehler
+- MVP-Tests bleiben grün
 
 ---
 
-### Phase 4 – RL-Policy (KANN, wenn Zeit)
+### Phase 4 – RL-Policy Trainieren (AKTUELL)
 
 **Aufgaben**
-- Gymnasium-kompatiblen Wrapper um `BottleneckEnv` (separate Datei).
-- PPO/DQN mit Stable-Baselines3 trainieren.
-- Hyperparameter minimal halten, Fokus auf Stabilität.
+- Gymnasium-kompatiblen Wrapper um `BottleneckEnv` (separate Datei: `env_wrapper.py`)
+- PPO-Agent mit Stable-Baselines3 trainieren
+- Saubere State-/Action-Space Definition
+- Hyperparameter minimal halten, Fokus auf Stabilität
 
-**DoD**
-- RL-Agent durchläuft Training ohne Crash.
-- Policy performt mindestens auf Niveau der einfachsten Heuristik (oder wird klar dokumentiert, falls nicht).
+**DoD** (Ziele)
+- RL-Agent trainiert stabil ohne Crash
+- Policy lernt, besser zu dispatchen als FCFS baseline
+- Output: Vergleich FCFS vs EDD vs RL auf Test-Szenarien
 
 ---
 
-### Phase 5 – Dokumentation & Thesis-Integration (MUSS)
+### Phase 5 – MIP-Dispatcher mit Receding Horizon (GEPLANT)
+
+**Wichtig: MIP mit Receding Horizon k=5**
+- Dispatcher lookt nur k=5 Schritte in die Zukunft (realistisch, nicht Clairvoyance)
+- Optimiert Slot-Zuweisung für nächste ~5 Züge
+- Implementierung in `mip_dispatcher.py` mit OR-Tools
+- Integration in `run_mip.py`
+
+**Vergleich dann: Greedy vs RL vs MIP**
+
+**DoD**
+- MIP läuft auf demselben Environment
+- Vergleich zeigt: MIP > EDD, aber RL schließt Lücke oder gewinnt bei Stochastik
+- Alle Szenarien mit identischen Seeds reproduzierbar
+
+---
+
+### Phase 6 – Dokumentation & Thesis-Integration (MUSS)
 
 **Aufgaben**
 - `README.md`: Setup, Idee, Ablauf, Beispiele.
@@ -142,32 +165,81 @@ Kein Realnetz, kein SUMO, kein Flatland. Fokus: methodisch sauberes, fiktives, e
 - ✅ `pyproject.toml` mit Dependencies erstellt (numpy, pytest, ortools)
 - ✅ `BottleneckEnv` in `core_env.py` implementiert:
   - Diskrete Zeit mit Schrittweite dt
-  - Engstelle (Capacity, Travel Time, Safety Margin)
+  - Multi-Bottleneck Support mit Links zwischen Engstellen
   - Train-Dataclasses mit Status-Transitions (NOT_ARRIVED → WAITING → IN_BOTTLENECK → DONE)
   - `reset()` und `step(action)` mit Observation, Reward, Done, Info
   - Completion Stats (avg/p95/max delay, throughput)
 - ✅ Szenario-Management in `scenario.py`:
-  - Train- und Bottleneck-Dataclasses
-  - `create_simple_scenario()` Funktion für reproduzierbare Test-Szenarien
+  - Train-, Bottleneck-, Link-Dataclasses
+  - `create_simple_scenario()` für MVP-Tests
+  - `create_realistic_scenario()` für Szenario mit Rückstau
 - ✅ 15 Unit-Tests in `test_env_basic.py` – **alle grün** ✅
 - ✅ `run_greedy.py` erfolgreich implementiert und lauffähig
 
-**Phase 2 – Greedy Dispatcher: ✅ IN ARBEIT (Basis fertig)**
+**Phase 2 – Greedy Dispatcher: ✅ ABGESCHLOSSEN**
 
 - ✅ `greedy.py` mit GreedyDispatcher implementiert
   - ✅ FCFS-Strategie (First-Come-First-Served)
   - ✅ EDD-Strategie (Earliest Due Date)
   - ✅ `run_episode()` Integration mit Environment
-- ✅ `run_greedy.py` produziert KPIs für beide Strategien
-- **Beispiel Output:** 15 Züge, alle pünktlich, durchschnittliche Verspätung 0.33 Schritte
+- ✅ `run_greedy.py` produziert KPIs für beide Strategien und Vergleich
+- ✅ **Output-Beispiel**: 
+  - FCFS: Avg Delay=4.60, P95=14.00, Max=17.00
+  - EDD: Avg Delay=3.87, P95=11.00, Max=11.00
+  - **EDD ~15% besser!** ✅
 
-**Nächste Schritte:**
-- Phase 3: MIP-Dispatcher implementieren (OR-Tools)
-- Phase 4: RL-Agent (optional, wenn Zeit)
-- Phase 5: Thesis-Integration & Dokumentation
+**Phase 3 – Realistic Scenario mit Rückstau: ✅ ABGESCHLOSSEN**
 
-**Risiken (aktualisiert):**
-- RL-Teil nur umsetzen, wenn MIP stabil läuft
-- Timing-Semantik in BottleneckEnv ist geklärt (time++ am Anfang jedes Steps)
+- ✅ `create_realistic_scenario()` mit:
+  - Dichte Zugankünfte (every 1-3 steps)
+  - Variable Deadlines (tight/normal/loose)
+  - Begrenzte Bahnhof-Kapazität (Cap=3) → Rückstau
+- ✅ 2-Bottleneck-Architektur:
+  - BN0 (Engstelle): Dispatcher agiert hier
+  - BN1 (Bahnhof): Verursacht Rückstau bei Überlastung
+- ✅ FCFS vs EDD zeigt **echte Unterschiede**
+- ✅ Alle 15 MVP-Tests bleiben grün
+- ✅ Kern-Lektionen:
+  - Policies brauchen **Konkurrenz** (mehrere Züge gleichzeitig)
+  - Policies brauchen **unterschiedliche Prioritäten** (tight vs loose deadlines)
+  - Policies brauchen **Engpässe** (Rückstau schafft Spannung)
+
+**Phase 4 – RL-Policy: 🚀 IN ARBEIT**
+
+**Abgeschlossene Aufgaben**:
+- ✅ `BottleneckEnvGym` Gymnasium-Wrapper erstellt:
+  - Gymnasium-kompatible Interface (`spaces.Discrete` Action, `spaces.Box` Observation)
+  - State-Encoding: 4 Features pro Zug (is_waiting, delay, release_time_norm, scheduled_slot_norm) + bottleneck_free
+  - Observation-Shape: (61,) für 15 Züge
+  - Robust error-handling bei ungültigen Aktionen
+
+- ✅ PPO-Agent mit Stable-Baselines3:
+  - `run_rl_train.py` implementiert
+  - 10,000-Step Training mit konfigurierbaren Hyperparametern
+  - Model-Speicherung in `engstellensim/models/ppo_agent.zip`
+  - Evaluation auf identischen Szenarien wie Greedy
+
+- ✅ Reward Shaping:
+  - Bonus (+10 Punkte) für Zug-Abschlüsse
+  - Delay-Penalty (0.5 Punkte pro Zeitschritt Verspätung)
+  - Schritt-Penalty (-0.01) zur Effizienz-Ermutigung
+
+**Aktuelle Status**:
+- PPO trainiert stabil ohne Crashes
+- Erste Tests zeigen: Agent interagiert mit Environment korrekt
+- Nächst: Extended Training (100k+ Steps) für bessere Policy
+
+**Zu machen**:
+- Extended Training mit 100k+ Steps für Konvergenz
+- Hyperparameter-Tuning (Learning Rate, n_epochs)
+- Final Evaluation gegen FCFS/EDD Baselines
+- Optional: Policy-Netzwerk-Visualisierung
+
+**Phase 5 – MIP-Dispatcher mit Receding Horizon: ⏳ GEPLANT**
+
+- MIP mit k=5 Lookahead (realistisch, nicht Clairvoyance)
+- Slot-Zuweisungsproblem formulieren
+- OR-Tools Integration
+- Vergleich: Greedy (EDD) vs RL vs MIP (Optimal)
 
 ---

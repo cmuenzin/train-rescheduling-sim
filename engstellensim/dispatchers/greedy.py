@@ -34,8 +34,14 @@ class GreedyDispatcher:
         Returns:
             Train ID to dispatch, or None if no train should be dispatched.
         """
+        # Get first bottleneck ID
+        first_bn_id = self.env.bottlenecks[0].id if self.env.bottlenecks else 0
+        
+        # Only consider trains waiting at the first bottleneck
         waiting_trains = [
-            t for t in self.env.trains if t.status == TrainStatus.WAITING
+            t for t in self.env.trains 
+            if t.status == TrainStatus.WAITING 
+            and self.env.train_current_bottleneck.get(t.id, 0) == first_bn_id
         ]
 
         if not waiting_trains:
@@ -62,7 +68,25 @@ class GreedyDispatcher:
         obs = self.env.reset()
 
         while not self.env.done:
-            action = self.dispatch()
+            # Get action from current observation (only dispatch trains at first BN)
+            waiting_at_first_bn = obs.get("waiting_trains", [])
+            
+            if not waiting_at_first_bn:
+                action = None
+            else:
+                # Select based on strategy
+                trains_to_consider = [
+                    t for t in self.env.trains if t.id in waiting_at_first_bn
+                ]
+                
+                if self.strategy == "fcfs":
+                    selected = min(trains_to_consider, key=lambda t: (t.release_time, t.id))
+                elif self.strategy == "edd":
+                    selected = min(trains_to_consider, key=lambda t: (t.scheduled_slot, t.id))
+                else:
+                    raise ValueError(f"Unknown strategy: {self.strategy}")
+                
+                action = selected.id
 
             # Check if bottleneck is free before dispatching
             if action is not None and not obs["bottleneck_free"]:
