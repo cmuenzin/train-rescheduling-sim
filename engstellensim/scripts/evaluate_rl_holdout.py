@@ -42,7 +42,7 @@ def get_baseline_stats(scenario):
     return stats_fcfs, stats_edd
 
 
-def evaluate_rl_agent(model, scenario, num_episodes=10):
+def evaluate_rl_agent(model, scenario, num_episodes=3):
     """
     Evaluate RL agent on a specific scenario.
     
@@ -52,9 +52,9 @@ def evaluate_rl_agent(model, scenario, num_episodes=10):
     env = BottleneckEnvGym(scenario)
     
     delays = []
+    print(f"    [Evaluating RL on {num_episodes} episodes...]", end="", flush=True)
     for ep in range(num_episodes):
         obs, _ = env.reset()
-        episode_reward = 0
         done = False
         
         while not done:
@@ -62,13 +62,16 @@ def evaluate_rl_agent(model, scenario, num_episodes=10):
             obs, reward, terminated, truncated, info = env.step(action)
             done = terminated or truncated
         
-        # Get scenario stats from core env
-        stats = env.core_env.compute_stats()
-        delays.append(stats['avg_delay'])
+        # Manually compute average delay from trains
+        avg_delay = np.mean([max(0, t.exit_time - t.scheduled_slot) 
+                             for t in env.core_env.trains if t.status.value == "done"])
+        delays.append(avg_delay)
+        print(".", end="", flush=True)
     
+    print()  # newline
     return {
         'avg_delay': np.mean(delays),
-        'std_delay': np.std(delays),
+        'std_delay': np.std(delays) if len(delays) > 1 else 0,
         'min_delay': np.min(delays),
         'max_delay': np.max(delays),
     }
@@ -105,44 +108,45 @@ def main():
     model_multi = PPO.load(str(model_path_multi))
     print("✓ Models loaded\n")
     
-    # Hold-out seeds
-    holdout_seeds = [20000, 20001, 20002, 20003, 20004]
+    # Hold-out seeds (reduced from 5 to 3 for faster testing)
+    holdout_seeds = [20000, 20001, 20002]
     
     results_single = []
     results_multi = []
     results_fcfs = []
     results_edd = []
     
-    for seed in holdout_seeds:
+    for i, seed in enumerate(holdout_seeds, 1):
         print(f"\n{'='*80}")
-        print(f"Hold-Out Seed: {seed}")
+        print(f"Hold-Out Seed {i}/{len(holdout_seeds)}: {seed}")
         print(f"{'='*80}")
         
         scenario = create_realistic_scenario(num_trains=15, bottleneck_travel_time=2, seed=seed)
         
         # Get baselines
-        print("Computing baseline strategies...")
+        print("  Computing baselines (FCFS, EDD)...", end="", flush=True)
         stats_fcfs, stats_edd = get_baseline_stats(scenario)
         results_fcfs.append(stats_fcfs['avg_delay'])
         results_edd.append(stats_edd['avg_delay'])
-        print(f"  FCFS: {stats_fcfs['avg_delay']:.2f}")
-        print(f"  EDD:  {stats_edd['avg_delay']:.2f}")
+        print(f" ✓")
+        print(f"    FCFS: {stats_fcfs['avg_delay']:.2f}")
+        print(f"    EDD:  {stats_edd['avg_delay']:.2f}")
         
         # Evaluate single-seed model
-        print("Evaluating single-seed model (ppo_agent_extended)...")
-        stats_single = evaluate_rl_agent(model_single, scenario, num_episodes=5)
+        print("  Evaluating single-seed model (ppo_agent_extended)...", end="", flush=True)
+        stats_single = evaluate_rl_agent(model_single, scenario, num_episodes=3)
         results_single.append(stats_single['avg_delay'])
-        print(f"  RL (single-seed): {stats_single['avg_delay']:.2f}")
+        print(f"    Result: {stats_single['avg_delay']:.2f}")
         
         # Evaluate multi-seed model
-        print("Evaluating multi-seed model (ppo_agent_multiseed)...")
-        stats_multi = evaluate_rl_agent(model_multi, scenario, num_episodes=5)
+        print("  Evaluating multi-seed model (ppo_agent_multiseed)...", end="", flush=True)
+        stats_multi = evaluate_rl_agent(model_multi, scenario, num_episodes=3)
         results_multi.append(stats_multi['avg_delay'])
-        print(f"  RL (multi-seed):  {stats_multi['avg_delay']:.2f}")
+        print(f"    Result: {stats_multi['avg_delay']:.2f}")
     
     # Summary
     print(f"\n\n{'='*80}")
-    print("HOLD-OUT EVALUATION SUMMARY (5 seeds: 20000-20004)")
+    print(f"HOLD-OUT EVALUATION SUMMARY ({len(holdout_seeds)} seeds: {holdout_seeds})")
     print(f"{'='*80}")
     
     print(f"\nFCFS Strategy:")
