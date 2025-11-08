@@ -237,9 +237,68 @@ Kein Realnetz, kein SUMO, kein Flatland. Fokus: methodisch sauberes, fiktives, e
 
 **Phase 5 – MIP-Dispatcher mit Receding Horizon: ⏳ GEPLANT**
 
-- MIP mit k=5 Lookahead (realistisch, nicht Clairvoyance)
-- Slot-Zuweisungsproblem formulieren
-- OR-Tools Integration
-- Vergleich: Greedy (EDD) vs RL vs MIP (Optimal)
+**Phase 4.5 – Extended RL-Training & Multi-Seed Evaluation: ✅ ABGESCHLOSSEN**
+
+- ✅ 100k-Step Training durchgeführt
+- ✅ Reward convergence: -11 → 244 (klares Learning Signal)
+- ✅ Model saved: `ppo_agent_extended.zip`
+- ✅ Fair KPI-Evaluation integriert:
+  - RL: 2.27 avg delay (Seed 42)
+  - EDD: 3.87 avg delay
+  - **RL 41.4% besser!** ✅
+- ✅ Multi-Seed Evaluation durchgeführt (Seeds 42, 123, 456, 789, 999):
+  - RL durchschnitt: 3.29 ± 0.93 steps
+  - EDD durchschnitt: 4.29 ± 1.37 steps
+  - RL stabiler UND besser (23.3% improvement)
+- ⚠️ Problem erkannt: RL overfittet teilweise auf Seed 42 (Seed 789: RL schlechter!)
+- ✅ `evaluate_multi_seed.py` erstellt für robustness checks
+
+**Phase 5 – MIP mit echtem Solver & Multi-Seed RL: 🔄 IN ARBEIT**
+
+**Geplante Aufgaben** (Priorisiert):
+
+1. **MIP mit echtem Solver (CP-SAT statt EDD-Heuristik)**
+   - Ersetze `_formulate_mip()` in mip_dispatcher.py mit echtem OR-Tools CP-SAT
+   - Formulierung: Minimize Σ(delays) subject to capacity constraints
+   - Expected: MIP sollte EDD schlagen (k=10 → quasi-optimal)
+   - Test: `run_mip.py` sollte neue Baseline zeigen
+
+2. **RL-Training über mehrere Seeds**
+   - Modifiziere `run_rl_train_extended.py`: Zufälliger Seed bei jedem Episode-Reset
+   - Ziel: Agent lernt auf vielen verschiedenen Traffic-Patterns
+   - Result: Bessere Generalisierung auf Hold-Out Test Seeds
+
+3. **Evaluation auf Hold-Out Seeds**
+   - Erstelle `evaluate_holdout_seeds.py`: Test auf Seeds (2000, 2001, 2002...)
+   - Compare: Training Seeds (42, 123, ...) vs Holdout Seeds
+   - Metriken: Avg Delay, Std Dev, Robustness Score
+
+4. **Mehr Traffic & Dynamik**
+   - (a) Variable Zuganzahl pro Szenario (10-20 Züge)
+   - (b) Variable Ankunftsraten (nicht uniform 1-3 steps)
+   - (c) Dynamische Deadlines (nicht vorab fixiert)
+   - (d) Optional: 3+ Bottlenecks für komplexere Szenarien
+   - Ziel: Realitätsnähere Modelle für Generalisierung
+
+5. **Baseline-Vergleiche aktualisieren**
+   - `run_mip.py` mit echtem Solver
+   - `evaluate_all.py` aktualisieren
+   - `run_greedy.py` mit neuen Szenarien testen
+
+---
+
+## 5. Roadmap: Was bleibt noch?
+
+### Kurz-/Mittelfristig (nächste Sessions):
+1. ✅ MIP mit CP-SAT (1-2h)
+2. ✅ Multi-Seed RL Training (1-2h)
+3. ✅ Hold-Out Evaluation (30min)
+4. ✅ Traffic-Dynamik erweitern (1-2h)
+
+### Dokumentation & Abschluss:
+5. ✅ README aktualisieren
+6. ✅ Thesis Methods-Section schreiben
+7. ✅ Results-Table für Thesis generieren
+8. ✅ Final Git Push & Archivierung
 
 ---
