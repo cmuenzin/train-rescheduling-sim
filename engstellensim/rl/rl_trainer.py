@@ -65,15 +65,14 @@ class RLTrainer:
         self.scenario_loader = YAMLScenarioLoader(str(config_dir))
         scenario = self.scenario_loader.load_scenario(scenario_name, seed=self.config.seed)
         
-        # Create environment
-        core_env = BottleneckEnv(scenario)
-        gym_env = BottleneckEnvGym(core_env)
+        # Create environment (BottleneckEnvGym expects Scenario, not BottleneckEnv)
+        gym_env = BottleneckEnvGym(scenario)
         
         # Wrap with monitoring
         monitored_env = Monitor(gym_env)
         
-        # Vectorize for stable-baselines3
-        self.env = DummyVecEnv([lambda: monitored_env])
+        # Vectorize for stable-baselines3 (use default argument to capture env in closure)
+        self.env = DummyVecEnv([lambda env=monitored_env: env])
     
     def train(self) -> Dict[str, Any]:
         """Execute training with configured strategy.
