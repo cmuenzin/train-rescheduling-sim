@@ -24,15 +24,15 @@ from engstellensim.evaluation.kpi import compute_stats, format_stats, compare_st
 
 
 def generate_full_comparison_table():
-    """Generate Table 1.1: All strategies, all scenarios."""
+    """Generate Table 1.1: All strategies, all scenarios (A-H)."""
     print("\n" + "="*80)
-    print("TABLE 1.1: FULL COMPARISON - All Strategies, All Scenarios")
+    print("TABLE 1.1: FULL COMPARISON - All Strategies, All Scenarios (A-H)")
     print("="*80)
     
     print(f"\n{'Scenario':<10} {'Strategy':<12} {'Avg Delay':<12} {'P95':<10} {'Max':<10} {'Complete':<12} {'Time':<8}")
     print("-" * 80)
     
-    for scenario_name in ["A", "B", "C", "D"]:
+    for scenario_name in ["A", "B", "C", "D", "E", "F", "G", "H"]:
         scenario = get_scenario(scenario_name, seed=42)
         
         for strategy_name in ["FCFS", "EDD", "MIP"]:
@@ -54,14 +54,14 @@ def generate_full_comparison_table():
 
 
 def generate_improvement_summary():
-    """Generate Table 1.2: Improvement summary (EDD vs FCFS)."""
+    """Generate Table 1.2: Improvement summary (EDD vs FCFS) for all scenarios A-H."""
     print("\n" + "="*80)
-    print("TABLE 1.2: IMPROVEMENT SUMMARY - EDD vs FCFS")
+    print("TABLE 1.2: IMPROVEMENT SUMMARY - EDD vs FCFS (Scenarios A-H)")
     print("="*80)
     
     results = []
     
-    for scenario_name in ["A", "B", "C", "D"]:
+    for scenario_name in ["A", "B", "C", "D", "E", "F", "G", "H"]:
         scenario = get_scenario(scenario_name, seed=42)
         
         # FCFS
@@ -75,7 +75,10 @@ def generate_improvement_summary():
         edd_stats = edd_dispatcher.run_episode()
         
         # Calculate improvement
-        improvement = (fcfs_stats['avg_delay'] - edd_stats['avg_delay']) / fcfs_stats['avg_delay'] * 100
+        if fcfs_stats['avg_delay'] > 0:
+            improvement = (fcfs_stats['avg_delay'] - edd_stats['avg_delay']) / fcfs_stats['avg_delay'] * 100
+        else:
+            improvement = 0
         
         results.append({
             'scenario': scenario_name,
@@ -84,12 +87,24 @@ def generate_improvement_summary():
             'improvement': improvement
         })
     
-    print(f"\n{'Scenario':<12} {'FCFS (min)':<15} {'EDD (min)':<15} {'Improvement':<15} {'Status':<10}")
-    print("-" * 80)
+    print(f"\n{'Scenario':<12} {'Description':<20} {'FCFS (min)':<15} {'EDD (min)':<15} {'Improvement':<15} {'Status':<10}")
+    print("-" * 100)
+    
+    descriptions = {
+        'A': 'Baseline',
+        'B': 'Mixed DL',
+        'C': 'Poisson',
+        'D': 'Complex',
+        'E': 'Peak Hour',
+        'F': 'Priorities',
+        'G': 'Bursty',
+        'H': 'Var Speed',
+    }
     
     for r in results:
         status = "✓✓" if r['improvement'] > 30 else "✓" if r['improvement'] > 10 else "⚠️" if r['improvement'] == 0 else "✗"
-        print(f"{r['scenario']:<12} {r['fcfs']:<15.2f} {r['edd']:<15.2f} {r['improvement']:+.1f}% {status:<10}")
+        desc = descriptions.get(r['scenario'], 'Unknown')
+        print(f"{r['scenario']:<12} {desc:<20} {r['fcfs']:<15.2f} {r['edd']:<15.2f} {r['improvement']:+.1f}% {status:<10}")
 
 
 def generate_per_scenario_details(scenario_name):
@@ -128,11 +143,11 @@ def main():
     
     parser = argparse.ArgumentParser(description="Generate thesis-ready evaluation outputs")
     parser.add_argument("--output-dir", default="thesis_results", help="Output directory")
-    parser.add_argument("--scenarios", default="all", help="Scenarios to generate (all/A/B/C/D)")
+    parser.add_argument("--scenarios", default="all", help="Scenarios to generate (all/A/B/C/D/E/F/G/H)")
     args = parser.parse_args()
     
     print("\n" + "="*80)
-    print("THESIS EVALUATION OUTPUT GENERATOR")
+    print("THESIS EVALUATION OUTPUT GENERATOR - Option 2 (Scenarios A-H)")
     print("="*80)
     print("\nGenerating all thesis-ready outputs...")
     
@@ -142,7 +157,7 @@ def main():
     
     # Generate detailed results
     if args.scenarios == "all":
-        for scenario in ["A", "B", "C", "D"]:
+        for scenario in ["A", "B", "C", "D", "E", "F", "G", "H"]:
             generate_per_scenario_details(scenario)
     else:
         for scenario in args.scenarios.split(","):
@@ -152,6 +167,7 @@ def main():
     print("✅ All outputs generated successfully!")
     print("="*80)
     print("\nCopy the tables above directly into your thesis!")
+
 
 
 if __name__ == "__main__":

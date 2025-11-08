@@ -1,7 +1,7 @@
 """
 Scenario utilities: Central factory for creating scenarios by name.
 
-Provides unified interface for all scenario types (A-D).
+Provides unified interface for all scenario types (A-H).
 """
 
 from engstellensim.env.scenario import (
@@ -9,6 +9,10 @@ from engstellensim.env.scenario import (
     create_scenario_b,
     create_scenario_c,
     create_scenario_d,
+    create_scenario_e,
+    create_scenario_f,
+    create_scenario_g,
+    create_scenario_h,
     Scenario,
 )
 
@@ -18,7 +22,7 @@ def get_scenario(scenario_name: str = "A", seed: int = 42) -> Scenario:
     Get a scenario by name.
     
     Args:
-        scenario_name: 'A', 'B', 'C', or 'D'
+        scenario_name: 'A', 'B', 'C', 'D', 'E', 'F', 'G', or 'H'
         seed: Random seed for reproducibility
     
     Returns:
@@ -37,8 +41,16 @@ def get_scenario(scenario_name: str = "A", seed: int = 42) -> Scenario:
         return create_scenario_c(num_trains=20, bottleneck_travel_time=2, seed=seed)
     elif scenario_name == "D":
         return create_scenario_d(num_trains=20, bottleneck_travel_time=2, seed=seed)
+    elif scenario_name == "E":
+        return create_scenario_e(num_trains=30, bottleneck_travel_time=2, seed=seed)
+    elif scenario_name == "F":
+        return create_scenario_f(num_trains=25, bottleneck_travel_time=2, seed=seed)
+    elif scenario_name == "G":
+        return create_scenario_g(num_trains=20, bottleneck_travel_time=2, seed=seed)
+    elif scenario_name == "H":
+        return create_scenario_h(num_trains=15, seed=seed)
     else:
-        raise ValueError(f"Invalid scenario: {scenario_name}. Must be A, B, C, or D.")
+        raise ValueError(f"Invalid scenario: {scenario_name}. Must be A-H.")
 
 
 def list_scenarios() -> dict:
@@ -53,4 +65,9 @@ def list_scenarios() -> dict:
         "B": "Mixed Deadlines (Tight/Loose mix)",
         "C": "Poisson Arrivals (Variable train count)",
         "D": "Complex Mix (Poisson arrivals + Mixed deadlines)",
+        "E": "Peak Hour (30 trains, dense Poisson, bimodal deadlines)",
+        "F": "Priorities (60% high-priority, 40% low-priority groups)",
+        "G": "Bursty Traffic (3 bursts with gaps, wave patterns)",
+        "H": "Variable Speed (Robustness test, travel_time variation)",
     }
+
