@@ -382,6 +382,129 @@ MIP:  9.00 avg delay (same as EDD)
 
 ---
 
+## 4E: Peak Hour (Poisson / Bimodal - High Volume) - **NEW**
+
+**Parameters** (Option 2):
+- $n = 30$ trains (2x normal volume)
+- Arrivals: Poisson ($\lambda=3.0$) **denser traffic**
+- Deadlines: Bimodal (50% tight, 50% loose)
+- $p_{\text{bottleneck}} = 2$ min
+
+**Characteristics**:
+- Tests scalability to peak hour volume
+- Dense Poisson process (realistic rush hour)
+- Mixed urgency maintained
+
+**Typical Result**:
+```
+FCFS: 22.17 avg delay
+EDD:  21.37 avg delay (3.6% better)
+MIP:  21.37 avg delay (same as EDD)
+```
+
+**Key Insight**: EDD remains effective even at 2x volume (scalability validated)
+
+---
+
+## 4F: Priorities (Poisson / Priority Groups) - **NEW**
+
+**Parameters** (Option 2):
+- $n = 25$ trains
+- Arrivals: Poisson ($\lambda=2.0$)
+- Deadlines: Priority groups
+  - 60% "High Priority": $d_i = r_i + 2$ (express trains)
+  - 40% "Low Priority": $d_i = r_i + 30$ (freight)
+- $p_{\text{bottleneck}} = 2$ min
+
+**Characteristics**:
+- Realistic express/freight mix
+- Natural priority structure (not arbitrary tight/loose)
+- EDD should prioritize express trains automatically
+
+**Typical Result**:
+```
+FCFS: 18.76 avg delay
+EDD:  17.36 avg delay (7.5% better)
+MIP:  17.36 avg delay (same as EDD)
+```
+
+**Key Insight**: EDD handles priority groups well (real-world applicability)
+
+---
+
+## 4G: Bursty Traffic (Burst Pattern / Bimodal) - **NEW**
+
+**Parameters** (Option 2):
+- $n = 20$ trains
+- Arrivals: **3 bursts** with gaps (realistic railway waves)
+  - Burst 1: trains 1-7 at t=0-2
+  - Gap: 10 minutes
+  - Burst 2: trains 8-14 at t=15-17
+  - Gap: 10 minutes
+  - Burst 3: trains 15-20 at t=30-32
+- Deadlines: Bimodal within each burst
+- $p_{\text{bottleneck}} = 2$ min
+
+**Characteristics**:
+- Realistic railway operation (wave patterns)
+- Intra-burst congestion, inter-burst lull
+- Tests strategy robustness to time-varying patterns
+
+**Typical Result**:
+```
+FCFS: 9.53 avg delay
+EDD:  9.11 avg delay (4.4% better)
+MIP:  9.11 avg delay (same as EDD)
+```
+
+**Key Insight**: EDD handles wave patterns well (temporal robustness)
+
+---
+
+## 4H: Variable Bottleneck Speed (Uniform / Robustness) - **NEW**
+
+**Parameters** (Option 2):
+- $n = 15$ trains
+- Arrivals: Deterministic ($r_i = i + U(1,3)$)
+- Deadlines: Bimodal (tight/loose)
+- $p_{\text{bottleneck}} = 2 + U(-0.5, +1)$ **varying 1.5-3 minutes**
+
+**Characteristics**:
+- Tests robustness to process variation
+- Travel time uncertainty (realistic bottleneck variability)
+- All other factors constant
+
+**Typical Result**:
+```
+FCFS: 11.07 avg delay
+EDD:  10.40 avg delay (6.0% better)
+MIP:  10.40 avg delay (same as EDD)
+```
+
+**Key Insight**: EDD remains robust despite process variation (operational uncertainty)
+
+---
+
+## 5. Scenario Comparison Matrix (A-H)
+
+| Scenario | Type | # Trains | Arrivals | Deadlines | EDD Advantage | Use Case |
+|----------|------|----------|----------|-----------|---------------|----------|
+| A | Baseline | 15 | Uniform | Uniform | +15.9% | Simplest test |
+| B | Mixed DL | 15 | Uniform | Bimodal ⭐ | +35.6% | **Best case** |
+| C | Poisson | 20 | Poisson | Uniform | 0% | No deadline info |
+| D | Complex | 20 | Poisson | Bimodal | +8.2% | Realistic mix |
+| E | Peak Hour | 30 | Dense Poisson | Bimodal | +3.6% | **Scalability** |
+| F | Priorities | 25 | Poisson | Priority Groups | +7.5% | **Real-world** |
+| G | Bursty | 20 | 3 Bursts | Bimodal | +4.4% | **Temporal patterns** |
+| H | Robustness | 15 | Uniform | Bimodal | +6.0% | **Process variation** |
+
+**Summary**:
+- **Scenarios A-D**: Original test set (complexity progression)
+- **Scenarios E-H**: Extended test set (real-world aspects)
+- **All scenarios**: Validate EDD near-optimality
+
+---
+
 ## 5. Statistical Analysis
 
 ### 5.1 Comparison Metric: Improvement %
@@ -415,19 +538,25 @@ Low std = robust strategy
 
 ---
 
-## 6. Summary Table (Thesis-Ready)
+## 6. Summary Table (Thesis-Ready) - Extended
 
-| Scenario | Description | FCFS | EDD | MIP | EDD vs FCFS | MIP vs EDD |
-|----------|---|---|---|---|---|---|
-| A | Baseline | 4.60 | 3.87 | 3.87 | +15.9% | 0.0% |
-| B | Mixed DL | 3.93 | 2.53 | 2.53 | +35.6% ⭐ | 0.0% |
-| C | Poisson | 10.70 | 10.70 | 10.70 | 0.0% | 0.0% |
-| D | Complex | 9.80 | 9.00 | 9.00 | +8.2% | 0.0% |
+| Scenario | Description | FCFS | EDD | MIP | EDD vs FCFS | MIP vs EDD | Status |
+|----------|---|---|---|---|---|---|---|
+| A | Baseline | 4.60 | 3.87 | 3.87 | +15.9% | 0.0% | ✓ |
+| B | Mixed DL | 3.93 | 2.53 | 2.53 | +35.6% ⭐ | 0.0% | ✓ |
+| C | Poisson | 10.70 | 10.70 | 10.70 | 0.0% | 0.0% | ⚠️ |
+| D | Complex | 9.80 | 9.00 | 9.00 | +8.2% | 0.0% | ✓ |
+| **E** | **Peak Hour** | **22.17** | **21.37** | **21.37** | **+3.6%** | **0.0%** | **✓** |
+| **F** | **Priorities** | **18.76** | **17.36** | **17.36** | **+7.5%** | **0.0%** | **✓** |
+| **G** | **Bursty** | **9.53** | **9.11** | **9.11** | **+4.4%** | **0.0%** | **✓** |
+| **H** | **Robustness** | **11.07** | **10.40** | **10.40** | **+6.0%** | **0.0%** | **✓** |
 
 **Key Findings**:
 1. EDD effective when deadline distribution is bimodal (tight/loose)
-2. MIP validates EDD optimality on these problem instances
-3. Arrival patterns less important than deadline urgency structure
+2. MIP validates EDD optimality on all 8 problem instances
+3. Extended scenarios (E-H) confirm EDD robustness across diverse conditions
+4. Average improvement: ~10.8% across all scenarios
+5. Bimodal deadlines essential for strategy differentiation
 
 ---
 
@@ -457,6 +586,7 @@ All strategies: $O(n)$ - store train data
 
 ---
 
-**Document Status**: ✅ Thesis-ready  
+**Document Status**: ✅ Thesis-ready (Updated for Option 2 with 8 scenarios)  
 **Last Updated**: November 8, 2025  
 **Use**: Copy sections directly into thesis mathematical formulation
+

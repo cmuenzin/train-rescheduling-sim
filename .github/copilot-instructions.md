@@ -43,6 +43,7 @@ Du bist Pair-Programmer und Refactor-Assistent für ein kleines, stabiles Python
   - `gymnasium` nur optional; wenn ja, als sauberer Wrapper, kein Chaos.
 - Keine unnötigen Abhängigkeiten.
 - Kein toter Code, keine leeren Funktionen, keine „TODO-Frameworks“.
+- du bist auf einem Windows System mit pwsh also keine -head oder -tail funktionalität!
 
 ## Coding-Guidelines
 - Kleine, klar benannte Funktionen.

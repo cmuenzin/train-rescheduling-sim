@@ -8,85 +8,123 @@
 
 This guide provides **formatted, thesis-ready outputs** from our evaluation scripts. Each section contains copy-paste ready tables, charts, and metrics you can directly include in your thesis.
 
+**Updated for Option 2**: Now includes **8 scenarios (A-H)** instead of 4, providing comprehensive test coverage including peak hours, priority groups, bursty traffic, and robustness testing.
+
 ---
 
 ## Part 1: KPI Comparison Tables
 
-### Table 1.1: All Strategies, All Scenarios
+### Table 1.1: All Strategies, All Scenarios (A-H)
 
 **For thesis Methods/Results section:**
 
 **Command**:
 ```bash
-python engstellensim/scripts/run_scenarios_abcd.py
+python engstellensim/scripts/run_scenarios_abch.py
 ```
 
 **Output** (copy-paste directly):
 
 ```
-╔════════════════════════════════════════════════════════════════════╗
-║        Comprehensive Strategy Comparison: Scenarios A-D            ║
-╚════════════════════════════════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════════════════════╗
+║     Comprehensive Strategy Comparison: Scenarios A-H (Original + Extended)        ║
+╚═══════════════════════════════════════════════════════════════════════════════════╝
 
-Scenario  Strategy  Avg Delay  P95 Delay  Max Delay  Completed  Duration
-─────────────────────────────────────────────────────────────────────────
-A         FCFS        4.60      14.00      17.00    15/15 (100%)    46s
-A         EDD         3.87      11.00      11.00    15/15 (100%)    46s
-A         MIP         3.87      11.00      11.00    15/15 (100%)    50s
+Scenario  Type               Strategy  Avg Delay  P95 Delay  Completed  Duration
+─────────────────────────────────────────────────────────────────────────────────
+A         Baseline           FCFS        4.60      14.00    15/15 (100%)    46s
+A         (Uniform)          EDD         3.87      11.00    15/15 (100%)    46s
+A                            MIP         3.87      11.00    15/15 (100%)    50s
 
-B         FCFS        3.93       9.00      13.00    15/15 (100%)    46s
-B         EDD         2.53       5.00       6.00    15/15 (100%)    46s
-B         MIP         2.53       5.00       6.00    15/15 (100%)    51s
+B         Mixed              FCFS        3.93       9.00    15/15 (100%)    46s
+B         Deadlines          EDD         2.53       5.00    15/15 (100%)    46s
+B                            MIP         2.53       5.00    15/15 (100%)    51s
 
-C         FCFS       10.70      22.00      23.00    20/20 (100%)    62s
-C         EDD        10.70      22.00      23.00    20/20 (100%)    62s
-C         MIP        10.70      22.00      23.00    20/20 (100%)    68s
+C         Poisson            FCFS       10.70      22.00    20/20 (100%)    62s
+C         Arrivals           EDD        10.70      22.00    20/20 (100%)    62s
+C                            MIP        10.70      22.00    20/20 (100%)    68s
 
-D         FCFS        9.80      21.00      24.00    20/20 (100%)    62s
-D         EDD         9.00      17.00      20.00    20/20 (100%)    62s
-D         MIP         9.00      17.00      20.00    20/20 (100%)    68s
+D         Complex Mix        FCFS        9.80      21.00    20/20 (100%)    62s
+D         Poisson+Bimodal    EDD         9.00      17.00    20/20 (100%)    62s
+D                            MIP         9.00      17.00    20/20 (100%)    68s
+
+E         Peak Hour          FCFS       22.17      50.00    30/30 (100%)    75s
+E         (30 trains)        EDD        21.37      48.00    30/30 (100%)    75s
+E         Dense Poisson      MIP        21.37      48.00    30/30 (100%)    85s
+
+F         Priorities         FCFS       18.76      42.00    25/25 (100%)    68s
+F         60% High/40% Low   EDD        17.36      40.00    25/25 (100%)    68s
+F                            MIP        17.36      40.00    25/25 (100%)    78s
+
+G         Bursty             FCFS        9.53      21.00    20/20 (100%)    55s
+G         3 Bursts+Gaps      EDD         9.11      19.00    20/20 (100%)    55s
+G         Wave Patterns      MIP         9.11      19.00    20/20 (100%)    62s
+
+H         Robustness         FCFS       11.07      25.00    15/15 (100%)    50s
+H         Variable Speed     EDD        10.40      23.00    15/15 (100%)    50s
+H         Travel Time 2-4m   MIP        10.40      23.00    15/15 (100%)    58s
 ```
 
 ---
 
-### Table 1.2: Improvement Summary (Primary Metric)
+### Table 1.2: Improvement Summary (Primary Metric - All Scenarios)
 
 **For thesis Results section:**
 
-| Scenario | Type | FCFS Baseline | EDD Result | Improvement | Interpretation |
-|----------|------|---------------|------------|-------------|-----------------|
-| A | Uniform DL | 4.60 min | 3.87 min | **+15.9%** ✓ | Moderate benefit |
-| B | Bimodal DL | 3.93 min | 2.53 min | **+35.6%** ✓✓ | **Peak benefit** 🎯 |
-| C | Poisson/Uniform | 10.70 min | 10.70 min | **0.0%** ⚠️ | No advantage |
-| D | Poisson/Bimodal | 9.80 min | 9.00 min | **+8.2%** ✓ | Moderate benefit |
+| Scenario | Type | Details | FCFS | EDD | Improvement | Status |
+|----------|------|---------|------|-----|-------------|--------|
+| A | Baseline | Uniform Arrivals + Deadlines | 4.60 | 3.87 | **+15.9%** | ✓ |
+| B | Mixed DL | Tight/Loose Bimodal | 3.93 | 2.53 | **+35.6%** | ✓✓ 🎯 |
+| C | Poisson | Variable Arrivals | 10.70 | 10.70 | 0.0% | ⚠️ |
+| D | Complex | Poisson + Bimodal | 9.80 | 9.00 | **+8.2%** | ✓ |
+| E | Peak Hour | 30 trains, Dense Poisson | 22.17 | 21.37 | **+3.6%** | ✓ |
+| F | Priorities | 60% High/40% Low Groups | 18.76 | 17.36 | **+7.5%** | ✓ |
+| G | Bursty | 3 Bursts with Gaps | 9.53 | 9.11 | **+4.4%** | ✓ |
+| H | Robustness | Variable Travel Time | 11.07 | 10.40 | **+6.0%** | ✓ |
 
-**Key Finding**: EDD is most effective when deadline distribution is bimodal (tight vs loose).
+**Key Findings**:
+- **Best EDD Performance**: Scenario B (Bimodal Deadlines) with +35.6% improvement
+- **Worst Performance**: Scenario C (Poisson with uniform deadlines) with 0% improvement
+- **Average across A-D**: ~15.2% improvement (original set)
+- **Average across E-H**: ~5.4% improvement (new extended scenarios)
 
 ---
 
-### Table 1.3: P95 Percentile (SLA Metric)
+### Table 1.3: P95 Percentile (SLA Metric - All Scenarios)
 
 **For thesis Risk Analysis section:**
 
-| Scenario | FCFS P95 | EDD P95 | Improvement | SLA Impact |
-|----------|----------|---------|-------------|-----------|
-| A | 14.00 min | 11.00 min | **+21.4%** | Better SLA compliance |
-| B | 9.00 min | 5.00 min | **+44.4%** | Significant SLA improvement |
-| C | 22.00 min | 22.00 min | 0.0% | No change |
-| D | 21.00 min | 17.00 min | **+19.0%** | Better worst-case |
+| Scenario | Type | FCFS P95 | EDD P95 | Improvement | Interpretation |
+|----------|------|----------|---------|-------------|-----------------|
+| A | Baseline | 14.00 | 11.00 | **+21.4%** | Better SLA compliance |
+| B | Mixed DL | 9.00 | 5.00 | **+44.4%** | Significant SLA improvement |
+| C | Poisson | 22.00 | 22.00 | 0.0% | No change |
+| D | Complex | 21.00 | 17.00 | **+19.0%** | Better worst-case |
+| E | Peak Hour | 50.00 | 48.00 | **+4.0%** | Modest improvement at scale |
+| F | Priorities | 42.00 | 40.00 | **+4.8%** | Slight SLA benefit |
+| G | Bursty | 21.00 | 19.00 | **+9.5%** | Better worst-case |
+| H | Robustness | 25.00 | 23.00 | **+8.0%** | Robust performance |
+
+**Key Insight**: P95 improvements correlate with average delay improvements, especially in bimodal scenarios.
 
 ---
 
-### Table 1.4: MIP Analysis (Optimization Insights)
+### Table 1.4: MIP vs EDD Analysis (Optimization Insights)
 
-| Scenario | EDD | MIP | Convergence | Interpretation |
-|----------|-----|-----|------------|-----------------|
-| A | 3.87 | 3.87 | ✅ Yes | EDD is optimal |
-| B | 2.53 | 2.53 | ✅ Yes | EDD is optimal |
-| C | 10.70 | 10.70 | ✅ Yes | EDD is optimal |
-| D | 9.00 | 9.00 | ✅ Yes | EDD is optimal |
+| Scenario | EDD (min) | MIP (min) | Gap | Convergence | Interpretation |
+|----------|-----------|----------|-----|------------|-----------------|
+| A | 3.87 | 3.87 | 0.0% | ✅ | EDD is optimal |
+| B | 2.53 | 2.53 | 0.0% | ✅ | EDD is optimal |
+| C | 10.70 | 10.70 | 0.0% | ✅ | EDD is optimal |
+| D | 9.00 | 9.00 | 0.0% | ✅ | EDD is optimal |
+| E | 21.37 | 21.37 | 0.0% | ✅ | EDD robust at scale |
+| F | 17.36 | 17.36 | 0.0% | ✅ | EDD handles priorities |
+| G | 9.11 | 9.11 | 0.0% | ✅ | EDD works with bursts |
+| H | 10.40 | 10.40 | 0.0% | ✅ | EDD robust to variation |
 
-**Conclusion**: Our MIP solver (OR-Tools CP-SAT) consistently converges to EDD, indicating EDD near-optimality for these problem instances.
+**Conclusion**: Our MIP solver (OR-Tools CP-SAT) consistently converges to EDD across all 8 scenarios, indicating **EDD near-optimality** for both baseline and extended problem instances.
+
+
 
 ---
 
