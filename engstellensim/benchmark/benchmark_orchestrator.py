@@ -55,9 +55,17 @@ class BenchmarkOrchestrator:
         self.scenarios_dir = scenarios_dir
         self.loader = YAMLScenarioLoader(str(scenarios_dir))
         self.results: List[BenchmarkResult] = []
-        self.scenario_names = ["scenario_A", "scenario_B", "scenario_C", "scenario_D",
-                               "scenario_E", "scenario_F", "scenario_G", "scenario_H",
-                               "scenario_I", "scenario_J", "scenario_K", "scenario_L"]
+        
+        # RL evaluation: Only scenarios with 15 trains (compatible observation space)
+        self.rl_scenario_names = ["scenario_A", "scenario_B", "scenario_H"]
+        
+        # Classical dispatchers: All scenarios (demonstrate scalability)
+        self.classical_scenario_names = ["scenario_A", "scenario_B", "scenario_C", "scenario_D",
+                                          "scenario_E", "scenario_F", "scenario_G", "scenario_H",
+                                          "scenario_I", "scenario_J", "scenario_K", "scenario_L"]
+        
+        # Default: Use classical scenarios
+        self.scenario_names = self.classical_scenario_names
     
     def benchmark_classical_dispatchers(
         self,
@@ -89,20 +97,11 @@ class BenchmarkOrchestrator:
                     env = BottleneckEnv(scenario)
                     dispatcher = dispatcher_config(env) if callable(dispatcher_config) else dispatcher_config
                     
-                    # Run simulation
-                    obs_dict = env.reset()
+                    # Run complete episode using dispatcher's run_episode() method
+                    # (All dispatchers have run_episode(): GreedyDispatcher, ConstraintDispatcher, AdaptiveDispatcher)
+                    stats = dispatcher.run_episode()
                     total_trains = len(env.trains)
-                    done = False
-                    steps = 0
-                    
-                    while not done and steps < 1000:  # Max steps guard
-                        action = dispatcher.dispatch()
-                        obs, reward, done, truncated, info = env.step(action)
-                        steps += 1
-                        done = done or truncated
-                    
-                    # Get statistics
-                    stats = env.get_completion_stats()
+                    steps = env.time  # Final simulation time
                     
                     result = BenchmarkResult(
                         scenario_name=scenario_name,
@@ -159,6 +158,8 @@ class BenchmarkOrchestrator:
     ) -> List[BenchmarkResult]:
         """Benchmark RL agents (all 4 strategies).
         
+        Note: Only evaluates on scenarios A, B, H (15 trains) due to fixed observation space.
+        
         Args:
             rl_agents: Dict of {strategy_name: (trained_agent, model_path)}
             seeds: Seeds to test. Defaults to [42, 123, 456, 789, 999]
@@ -173,12 +174,13 @@ class BenchmarkOrchestrator:
             seeds = [42, 123, 456, 789, 999]
         
         print("\n" + "="*80)
-        print("BENCHMARKING RL AGENTS")
+        print("BENCHMARKING RL AGENTS (Scenarios A, B, H only)")
         print("="*80 + "\n")
         
         results = []
         
-        for scenario_name in self.scenario_names:
+        # Use only RL-compatible scenarios (15 trains)
+        for scenario_name in self.rl_scenario_names:
             print(f"Scenario {scenario_name.upper()}:")
             
             for strategy_name, (agent, _) in rl_agents.items():

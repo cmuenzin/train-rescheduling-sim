@@ -1,90 +1,134 @@
 {
   "FCFS": {
     "num_evaluations": 12,
-    "success_rate": 0.0,
+    "success_rate": 1.0,
     "completion_rate": {
-      "mean": 0.0,
+      "mean": 1.0,
       "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "min": 1.0,
+      "max": 1.0
     },
     "avg_delay": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 8.029430765993267,
+      "std": 6.161945992134296,
+      "min": 0.6666666666666666,
+      "max": 19.53125
     },
     "max_delay": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 26.5,
+      "std": 14.829587542027818,
+      "min": 3.0,
+      "max": 52.0
     }
   },
   "EDD": {
     "num_evaluations": 12,
-    "success_rate": 0.0,
+    "success_rate": 1.0,
     "completion_rate": {
-      "mean": 0.0,
+      "mean": 1.0,
       "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "min": 1.0,
+      "max": 1.0
     },
     "avg_delay": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 6.334575968013469,
+      "std": 5.966289110929112,
+      "min": 0.3333333333333333,
+      "max": 17.96875
     },
     "max_delay": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 16.666666666666668,
+      "std": 11.513277359447029,
+      "min": 2.0,
+      "max": 37.0
     }
   },
-  "Constraint": {
-    "num_evaluations": 12,
-    "success_rate": 0.0,
+  "RL-BASELINE": {
+    "num_evaluations": 15,
+    "success_rate": 0.6666666666666666,
     "completion_rate": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 0.9511111111111111,
+      "std": 0.11538448876219706,
+      "min": 0.5333333333333333,
+      "max": 1.0
     },
     "avg_delay": {
-      "mean": 0.0,
-      "std": 0.0,
+      "mean": 0.6888888888888889,
+      "std": 0.6941014118752722,
       "min": 0.0,
-      "max": 0.0
+      "max": 2.0
     },
     "max_delay": {
-      "mean": 0.0,
-      "std": 0.0,
+      "mean": 6.066666666666666,
+      "std": 6.318930992572152,
       "min": 0.0,
-      "max": 0.0
+      "max": 21.0
     }
   },
-  "Adaptive": {
-    "num_evaluations": 12,
-    "success_rate": 0.0,
+  "RL-CONSERVATIVE": {
+    "num_evaluations": 15,
+    "success_rate": 0.8666666666666667,
     "completion_rate": {
-      "mean": 0.0,
-      "std": 0.0,
-      "min": 0.0,
-      "max": 0.0
+      "mean": 0.9911111111111112,
+      "std": 0.022662308949301258,
+      "min": 0.9333333333333333,
+      "max": 1.0
     },
     "avg_delay": {
-      "mean": 0.0,
-      "std": 0.0,
+      "mean": 0.7882539682539683,
+      "std": 0.6119516791763565,
       "min": 0.0,
-      "max": 0.0
+      "max": 1.8666666666666667
     },
     "max_delay": {
-      "mean": 0.0,
-      "std": 0.0,
+      "mean": 5.6,
+      "std": 4.062839729384691,
       "min": 0.0,
-      "max": 0.0
+      "max": 13.0
+    }
+  },
+  "RL-AGGRESSIVE": {
+    "num_evaluations": 15,
+    "success_rate": 0.6666666666666666,
+    "completion_rate": {
+      "mean": 0.968888888888889,
+      "std": 0.0537024265493092,
+      "min": 0.8,
+      "max": 1.0
+    },
+    "avg_delay": {
+      "mean": 2.6792063492063494,
+      "std": 5.4261824642234995,
+      "min": 0.0,
+      "max": 21.2
+    },
+    "max_delay": {
+      "mean": 9.333333333333334,
+      "std": 16.060994849496577,
+      "min": 0.0,
+      "max": 62.0
+    }
+  },
+  "RL-CURRICULUM": {
+    "num_evaluations": 15,
+    "success_rate": 0.8666666666666667,
+    "completion_rate": {
+      "mean": 0.9866666666666667,
+      "std": 0.0361068373539376,
+      "min": 0.8666666666666667,
+      "max": 1.0
+    },
+    "avg_delay": {
+      "mean": 1.0245909645909645,
+      "std": 0.8910976080891064,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "max_delay": {
+      "mean": 6.266666666666667,
+      "std": 5.674112754920857,
+      "min": 0.0,
+      "max": 20.0
     }
   }
 }

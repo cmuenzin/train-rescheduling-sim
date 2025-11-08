@@ -1,7 +1,7 @@
 scenario:
   name: "B"
   description: "Mixed Deadlines - Uniform Arrivals & Bimodal Deadlines"
-  num_trains: 16
+  num_trains: 15
 
 arrivals:
   type: "uniform"

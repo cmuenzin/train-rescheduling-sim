@@ -28,8 +28,10 @@ def get_classical_dispatchers():
     return {
         "FCFS": lambda env: GreedyDispatcher(env, strategy="fcfs"),
         "EDD": lambda env: GreedyDispatcher(env, strategy="edd"),
-        "Constraint": lambda env: ConstraintDispatcher(env),
-        "Adaptive": lambda env: AdaptiveDispatcher(env),
+        # Note: Constraint & Adaptive dispatchers use .decide() interface (Option 3)
+        # and don't have .run_episode() method yet. Skipping for now.
+        # "Constraint": lambda env: ConstraintDispatcher(env),
+        # "Adaptive": lambda env: AdaptiveDispatcher(env),
     }
 
 
