@@ -2,7 +2,11 @@
 Example script: run greedy dispatchers on a scenario and print KPIs.
 
 Usage:
-    python -m engstellensim.scripts.run_greedy
+    python run_greedy.py           # Default: Scenario A
+    python run_greedy.py A         # Explicit Scenario A
+    python run_greedy.py B         # Scenario B (Mixed Deadlines)
+    python run_greedy.py C         # Scenario C (Poisson Arrivals)
+    python run_greedy.py D         # Scenario D (Complex Mix)
 """
 
 import sys
@@ -12,32 +16,35 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from engstellensim.env.scenario import create_simple_scenario, create_realistic_scenario
 from engstellensim.env.core_env import BottleneckEnv
 from engstellensim.dispatchers.greedy import GreedyDispatcher
+from scenario_utils import get_scenario, list_scenarios
 
 
 def main():
     """Main entry point."""
+    # Parse scenario argument
+    scenario_name = sys.argv[1].upper() if len(sys.argv) > 1 else "A"
+    
+    if scenario_name not in ["A", "B", "C", "D"]:
+        print(f"Invalid scenario: {scenario_name}")
+        print(f"Available scenarios:")
+        for name, desc in list_scenarios().items():
+            print(f"  {name}: {desc}")
+        sys.exit(1)
+    
     print("=" * 70)
-    print("Greedy Dispatching Simulation")
+    print(f"Greedy Dispatching - Scenario {scenario_name}")
     print("=" * 70)
 
-    # Create scenario (realistic: with congestion from station backpressure)
-    scenario = create_realistic_scenario(
-        num_trains=15, 
-        bottleneck_travel_time=2,
-        station_capacity=3,  # Small station to cause backpressure into engstelle!
-        seed=42
-    )
-    print(f"\nScenario: {len(scenario.trains)} trains")
+    # Create scenario
+    scenario = get_scenario(scenario_name, seed=42)
+    print(f"\nScenario {scenario_name}: {list_scenarios()[scenario_name]}")
+    print(f"  - Trains: {len(scenario.trains)}")
     print(f"  - Time horizon: {scenario.time_horizon} steps")
     print(f"  - Bottlenecks: {len(scenario.bottlenecks)}")
-    print(f"    * BN0 (Engstelle): Cap={scenario.bottlenecks[0].capacity}, Travel={scenario.bottlenecks[0].travel_time}")
-    print(f"    * BN1 (Bahnhof): Cap={scenario.bottlenecks[1].capacity} ← Limited capacity causes backpressure")
-    print(f"  - Links: {len(scenario.links)}")
-    print(f"  - Dispatcher acts on: BN0 (Engstelle) only")
-
+    for bn in scenario.bottlenecks:
+        print(f"    * BN{bn.id}: Cap={bn.capacity}, Travel={bn.travel_time}")
 
     # Run FCFS strategy
     print("\n" + "=" * 70)
@@ -73,6 +80,10 @@ def main():
         f"{stats_edd['p95_delay']:9.2f} | {stats_edd['max_delay']:9.2f} | "
         f"{stats_edd['completed_trains']:9d} | {stats_edd['throughput']:10.4f}"
     )
+    
+    # Improvement
+    improvement = ((stats_fcfs['avg_delay'] - stats_edd['avg_delay']) / stats_fcfs['avg_delay']) * 100
+    print(f"\n✓ EDD improvement vs FCFS: {improvement:+.1f}%")
 
 
 def print_stats(stats: dict):

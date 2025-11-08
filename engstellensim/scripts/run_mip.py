@@ -1,7 +1,14 @@
 """
 Run MIP dispatcher comparison against greedy strategies.
 
-Compares: FCFS vs EDD vs MIP (Receding Horizon k=5)
+Compares: FCFS vs EDD vs MIP (Receding Horizon k=10)
+
+Usage:
+    python run_mip.py           # Default: Scenario A
+    python run_mip.py A         # Explicit Scenario A
+    python run_mip.py B         # Scenario B (Mixed Deadlines)
+    python run_mip.py C         # Scenario C (Poisson Arrivals)
+    python run_mip.py D         # Scenario D (Complex Mix)
 """
 
 import sys
@@ -10,25 +17,35 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from engstellensim.env.scenario import create_realistic_scenario
 from engstellensim.env.core_env import BottleneckEnv
 from engstellensim.dispatchers.greedy import GreedyDispatcher
 from engstellensim.dispatchers.mip_dispatcher import MIPDispatcher
+from scenario_utils import get_scenario, list_scenarios
 
 
 def main():
     """Main entry point."""
+    # Parse scenario argument
+    scenario_name = sys.argv[1].upper() if len(sys.argv) > 1 else "A"
+    
+    if scenario_name not in ["A", "B", "C", "D"]:
+        print(f"Invalid scenario: {scenario_name}")
+        print(f"Available scenarios:")
+        for name, desc in list_scenarios().items():
+            print(f"  {name}: {desc}")
+        sys.exit(1)
+    
     print("=" * 70)
-    print("Dispatching Strategy Comparison: Greedy vs MIP")
+    print(f"Dispatching Strategy Comparison - Scenario {scenario_name}")
     print("=" * 70)
 
     # Create scenario
-    scenario = create_realistic_scenario(num_trains=15, bottleneck_travel_time=2, seed=42)
+    scenario = get_scenario(scenario_name, seed=42)
 
-    print(f"\nScenario: {len(scenario.trains)} trains")
+    print(f"\nScenario {scenario_name}: {list_scenarios()[scenario_name]}")
+    print(f"  - Trains: {len(scenario.trains)}")
     print(f"  - Time horizon: {scenario.time_horizon} steps")
     print(f"  - Bottlenecks: {len(scenario.bottlenecks)}")
-    print(f"  - Bottleneck Travel Time: {scenario.bottlenecks[0].travel_time} steps")
 
     # Run FCFS
     print("\n" + "=" * 70)
@@ -84,6 +101,10 @@ def main():
             f"{stats_mip['p95_delay']:9.2f} | {stats_mip['max_delay']:9.2f} | "
             f"{stats_mip['completed_trains']:9d} | {stats_mip['throughput']:10.4f}"
         )
+        
+        # MIP comparison
+        mip_vs_edd = ((stats_edd['avg_delay'] - stats_mip['avg_delay']) / stats_edd['avg_delay']) * 100
+        print(f"\n✓ MIP vs EDD: {mip_vs_edd:+.1f}%")
 
 
 def print_stats(stats: dict):
