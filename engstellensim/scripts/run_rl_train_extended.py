@@ -169,7 +169,7 @@ def evaluate_trained_agent(model, scenario, num_episodes: int = 10):
             done = terminated or truncated
         
         # Get actual delays from core environment
-        stats = env.core_env.compute_stats()
+        stats = env.core_env.get_completion_stats()
         delays.append(stats['avg_delay'])
 
     return {
