@@ -13,8 +13,8 @@ deadlines:
   parameters:
     high_prob: 0.4
     high_offset: 5
-    low_offset: 20
-    base_offset: 0
+    low_offset: 25
+    base_offset: 2
 
 bottleneck:
   capacity: 1

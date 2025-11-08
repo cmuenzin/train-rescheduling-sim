@@ -12,7 +12,7 @@ arrivals:
 deadlines:
   type: "uniform"
   parameters:
-    offset: 5
+    offset: 15
 
 bottleneck:
   capacity: 1

@@ -12,8 +12,8 @@ deadlines:
   type: "priority_groups"
   parameters:
     high_priority_ratio: 0.6
-    high_deadline: 2
-    low_deadline: 30
+    high_deadline: 3
+    low_deadline: 25
     base_offset: 2
 
 bottleneck:

@@ -12,8 +12,8 @@ deadlines:
   type: "bimodal"
   parameters:
     high_prob: 0.5
-    high_offset: 1
-    low_offset: 15
+    high_offset: 3
+    low_offset: 22
     base_offset: 2
 
 bottleneck:

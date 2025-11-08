@@ -35,6 +35,11 @@ class ConstraintDispatcher:
         Returns:
             Train ID to dispatch, or -1 if no trains waiting
         """
+        # Check if bottleneck is free
+        first_bn_id = env.bottlenecks[0].id if env.bottlenecks else 0
+        if env.bottleneck_occupied_until[first_bn_id] >= env.time:
+            return -1  # Bottleneck occupied
+        
         waiting = self._get_waiting_trains(env)
         
         if not waiting:
@@ -68,7 +73,7 @@ class ConstraintDispatcher:
     def _get_waiting_trains(self, env: BottleneckEnv):
         """Get list of trains currently waiting for bottleneck."""
         return [
-            t for t in env.scenario.trains 
+            t for t in env.trains 
             if t.status == TrainStatus.WAITING
         ]
     

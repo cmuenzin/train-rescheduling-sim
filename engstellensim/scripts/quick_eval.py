@@ -1,6 +1,7 @@
 """Quick evaluation: Check all scenarios and dispatchers work together."""
 
 from engstellensim.config.scenario_loader import YAMLScenarioLoader
+from engstellensim.env.scenario import TrainStatus
 from engstellensim.dispatchers.constraint_dispatcher import ConstraintDispatcher
 from engstellensim.dispatchers.adaptive_dispatcher import AdaptiveDispatcher
 from pathlib import Path
@@ -9,14 +10,22 @@ from pathlib import Path
 class SimpleGreedyDispatcher:
     """Simple FCFS dispatcher."""
     def decide(self, env):
-        waiting = [t for t in env.scenario.trains if t.status == "waiting"]
+        # Check if bottleneck is free
+        first_bn_id = env.bottlenecks[0].id if env.bottlenecks else 0
+        if env.bottleneck_occupied_until[first_bn_id] >= env.time:
+            return -1
+        waiting = [t for t in env.trains if t.status == TrainStatus.WAITING]
         return min(waiting, key=lambda t: t.release_time).id if waiting else -1
 
 
 class SimpleLDDDispatcher:
     """Simple EDD dispatcher."""
     def decide(self, env):
-        waiting = [t for t in env.scenario.trains if t.status == "waiting"]
+        # Check if bottleneck is free
+        first_bn_id = env.bottlenecks[0].id if env.bottlenecks else 0
+        if env.bottleneck_occupied_until[first_bn_id] >= env.time:
+            return -1
+        waiting = [t for t in env.trains if t.status == TrainStatus.WAITING]
         return min(waiting, key=lambda t: t.scheduled_slot).id if waiting else -1
 
 
