@@ -1,0 +1,21 @@
+scenario:
+  name: "C"
+  description: "Poisson Arrivals - Poisson Arrivals & Uniform Deadlines"
+  num_trains: 18
+
+arrivals:
+  type: "poisson"
+  parameters:
+    lambda: 1.8
+
+deadlines:
+  type: "uniform"
+  parameters:
+    offset: 5
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 70

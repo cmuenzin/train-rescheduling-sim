@@ -1,0 +1,25 @@
+scenario:
+  name: "B"
+  description: "Mixed Deadlines - Uniform Arrivals & Bimodal Deadlines"
+  num_trains: 16
+
+arrivals:
+  type: "uniform"
+  parameters:
+    min_gap: 1
+    max_gap: 3
+
+deadlines:
+  type: "bimodal"
+  parameters:
+    high_prob: 0.5
+    high_offset: 1
+    low_offset: 15
+    base_offset: 2
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 60

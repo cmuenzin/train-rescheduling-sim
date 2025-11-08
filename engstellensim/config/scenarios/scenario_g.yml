@@ -1,0 +1,25 @@
+scenario:
+  name: "G"
+  description: "Bursty - 20 trains in 3 waves"
+  num_trains: 20
+
+arrivals:
+  type: "uniform"
+  parameters:
+    min_gap: 1
+    max_gap: 2
+
+deadlines:
+  type: "bimodal"
+  parameters:
+    high_prob: 0.4
+    high_offset: 1
+    low_offset: 20
+    base_offset: 2
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 90

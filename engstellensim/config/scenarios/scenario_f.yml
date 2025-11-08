@@ -1,0 +1,24 @@
+scenario:
+  name: "F"
+  description: "Priorities - 60% high priority, 40% low priority"
+  num_trains: 25
+
+arrivals:
+  type: "poisson"
+  parameters:
+    lambda: 2.0
+
+deadlines:
+  type: "priority_groups"
+  parameters:
+    high_priority_ratio: 0.6
+    high_deadline: 2
+    low_deadline: 30
+    base_offset: 2
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 80
