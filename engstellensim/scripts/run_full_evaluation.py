@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from engstellensim.config.scenario_loader import YAMLScenarioLoader
 from engstellensim.env.core_env import BottleneckEnv
+from engstellensim.env.scenario import TrainStatus
 from engstellensim.dispatchers.greedy import GreedyDispatcher
 from engstellensim.dispatchers.constraint_dispatcher import ConstraintDispatcher
 from engstellensim.dispatchers.adaptive_dispatcher import AdaptiveDispatcher
@@ -12,14 +13,14 @@ from engstellensim.dispatchers.adaptive_dispatcher import AdaptiveDispatcher
 class SimpleGreedyDispatcher:
     """Simple FCFS dispatcher for comparison."""
     def decide(self, env):
-        waiting = [t for t in env.scenario.trains if t.status == "waiting"]
+        waiting = [t for t in env.scenario.trains if t.status == TrainStatus.WAITING]
         return min(waiting, key=lambda t: t.release_time).id if waiting else -1
 
 
 class SimpleLDDDispatcher:
     """Simple EDD dispatcher for comparison."""
     def decide(self, env):
-        waiting = [t for t in env.scenario.trains if t.status == "waiting"]
+        waiting = [t for t in env.scenario.trains if t.status == TrainStatus.WAITING]
         return min(waiting, key=lambda t: t.scheduled_slot).id if waiting else -1
 
 
@@ -44,41 +45,41 @@ class DispatcherEvaluator:
             
             done = False
             steps = 0
-            max_steps = 1000
+            max_steps = 10000  # Increased to allow full simulation
             
+            # Run full simulation until all trains done or time horizon reached
             while not done and steps < max_steps:
                 action = dispatcher.decide(env)
                 
-                if action == -1:
-                    # No trains waiting, try to advance
-                    env.time += 1
-                    if env.time >= scenario.time_horizon:
-                        done = True
-                else:
-                    obs, reward, done, info = env.step(action)
+                # Convert -1 to None for env.step()
+                action_for_env = None if action == -1 else action
+                obs, reward, done, info = env.step(action_for_env)
                 
                 steps += 1
             
-            # Calculate metrics from scenario trains
-            on_time_count = sum(1 for t in scenario.trains if t.status == "done" and t.delay <= 0)
-            total_delay = sum(max(0, t.delay) for t in scenario.trains if t.status == "done")
-            avg_delay = total_delay / len([t for t in scenario.trains if t.status == "done"]) if any(t.status == "done" for t in scenario.trains) else 0
-            max_delay = max((t.delay for t in scenario.trains if t.status == "done"), default=0)
+            # Get final stats
+            stats = env.get_completion_stats()
             
             return {
                 "status": "OK",
+                "dispatcher": dispatcher_name,
+                "scenario": scenario_name,
                 "steps": steps,
-                "on_time": on_time_count,
-                "total_trains": len(scenario.trains),
-                "max_delay": max_delay,
-                "avg_delay": avg_delay,
-                "on_time_rate": (on_time_count / len(scenario.trains)) * 100,
+                "completed_trains": stats["completed_trains"],
+                "total_trains": stats["total_trains"],
+                "max_delay": stats["max_delay"],
+                "avg_delay": stats["avg_delay"],
+                "final_time": stats["final_time"],
             }
         
         except Exception as e:
+            import traceback
             return {
                 "status": "ERR",
-                "error": str(e)[:50],
+                "dispatcher": dispatcher_name,
+                "scenario": scenario_name,
+                "error": str(e)[:100],
+                "traceback": traceback.format_exc()[:200],
             }
     
     def run_all_evaluations(self):
@@ -114,10 +115,10 @@ class DispatcherEvaluator:
                 
                 # Print result
                 if result["status"] == "OK":
-                    print(f"  {disp_name:12s}: on_time={result['on_time']:2d}/{result['total_trains']:2d} "
-                          f"({result['on_time_rate']:5.1f}%) "
-                          f"max_delay={result['max_delay']:5.1f} "
-                          f"avg_delay={result['avg_delay']:5.1f}")
+                    print(f"  {disp_name:12s}: completed={result['completed_trains']:2d}/{result['total_trains']:2d} "
+                          f"max_delay={result['max_delay']:7.1f} "
+                          f"avg_delay={result['avg_delay']:7.1f} "
+                          f"steps={result['steps']:4d}")
                 else:
                     print(f"  {disp_name:12s}: ERROR - {result.get('error', 'Unknown error')}")
                 
@@ -148,9 +149,9 @@ class DispatcherEvaluator:
                     dispatcher_stats[disp_name] = {
                         "successful": 0,
                         "total": 0,
-                        "total_on_time": 0,
+                        "completed_trains_total": 0,
                         "total_trains": 0,
-                        "total_avg_delay": 0.0,
+                        "avg_delay_sum": 0.0,
                         "max_delay_max": 0.0,
                     }
                 
@@ -158,9 +159,9 @@ class DispatcherEvaluator:
                 
                 if result["status"] == "OK":
                     dispatcher_stats[disp_name]["successful"] += 1
-                    dispatcher_stats[disp_name]["total_on_time"] += result["on_time"]
+                    dispatcher_stats[disp_name]["completed_trains_total"] += result["completed_trains"]
                     dispatcher_stats[disp_name]["total_trains"] += result["total_trains"]
-                    dispatcher_stats[disp_name]["total_avg_delay"] += result["avg_delay"]
+                    dispatcher_stats[disp_name]["avg_delay_sum"] += result["avg_delay"]
                     dispatcher_stats[disp_name]["max_delay_max"] = max(
                         dispatcher_stats[disp_name]["max_delay_max"],
                         result["max_delay"]
@@ -168,7 +169,7 @@ class DispatcherEvaluator:
         
         # Print dispatcher comparison
         print("Dispatcher Performance Summary:")
-        print(f"\n{'Dispatcher':<15} {'Success':<10} {'On-Time %':<12} {'Avg Delay':<12} {'Max Delay':<12}")
+        print(f"\n{'Dispatcher':<15} {'Success':<10} {'Completed':<15} {'Avg Delay':<12} {'Max Delay':<12}")
         print("-" * 70)
         
         for disp_name in sorted(dispatcher_stats.keys()):
@@ -176,15 +177,15 @@ class DispatcherEvaluator:
             success_rate = (stats["successful"] / stats["total"]) * 100 if stats["total"] > 0 else 0
             
             if stats["successful"] > 0:
-                on_time_rate = (stats["total_on_time"] / stats["total_trains"]) * 100 if stats["total_trains"] > 0 else 0
-                avg_delay = stats["total_avg_delay"] / stats["successful"]
+                completed_rate = (stats["completed_trains_total"] / stats["total_trains"]) * 100 if stats["total_trains"] > 0 else 0
+                avg_delay = stats["avg_delay_sum"] / stats["successful"]
                 max_delay = stats["max_delay_max"]
             else:
-                on_time_rate = 0.0
+                completed_rate = 0.0
                 avg_delay = 0.0
                 max_delay = 0.0
             
-            print(f"{disp_name:<15} {success_rate:>7.1f}%   {on_time_rate:>9.1f}% "
+            print(f"{disp_name:<15} {success_rate:>7.1f}%   {completed_rate:>11.1f}% "
                   f"{avg_delay:>10.2f}      {max_delay:>10.2f}")
         
         print(f"\n{'='*80}\n")

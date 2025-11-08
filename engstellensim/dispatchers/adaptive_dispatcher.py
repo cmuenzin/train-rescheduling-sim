@@ -1,6 +1,7 @@
 """Adaptive dispatcher that learns from environment state."""
 
 from engstellensim.env.core_env import BottleneckEnv
+from engstellensim.env.scenario import TrainStatus
 from typing import Optional
 
 
@@ -44,7 +45,7 @@ class AdaptiveDispatcher:
         time_remaining = env.time_horizon - env.time
         trains_remaining = len([
             t for t in env.scenario.trains 
-            if t.status != "done"
+            if t.status != TrainStatus.DONE
         ])
         
         # Determine mode based on queue and time pressure
@@ -80,7 +81,7 @@ class AdaptiveDispatcher:
         """Get list of trains currently waiting for bottleneck."""
         return [
             t for t in env.scenario.trains 
-            if t.status == "waiting"
+            if t.status == TrainStatus.WAITING
         ]
     
     def get_strategy_stats(self) -> dict:

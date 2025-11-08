@@ -1,6 +1,7 @@
 """Constraint-based dispatcher for hard SLA enforcement."""
 
 from engstellensim.env.core_env import BottleneckEnv
+from engstellensim.env.scenario import TrainStatus
 from typing import Optional
 
 
@@ -68,7 +69,7 @@ class ConstraintDispatcher:
         """Get list of trains currently waiting for bottleneck."""
         return [
             t for t in env.scenario.trains 
-            if t.status == "waiting"
+            if t.status == TrainStatus.WAITING
         ]
     
     def get_stats(self) -> dict:
