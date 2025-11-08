@@ -1,47 +1,67 @@
 # Engstellen-Dispatching Environment
 
-Kleines, stabiles Python-Environment zur Simulation von Engstellen-Dispatching im Schienenverkehr.
+Stabiles Python-Environment zur Simulation und zum Vergleich von Engstellen-Dispatching-Strategien im Schienenverkehr.
+
+**Status**: ✅ Thesis-ready | **Python**: ≥3.10 | **Last Updated**: Nov 8, 2025
 
 ## Überblick
 
-Modelliert ein fiktives Netz mit:
-- **Einer Engstelle** (Bottleneck) mit Kapazität, Durchlaufzeit und Sicherheitsabstand
-- **Mehreren Zügen** mit Release-Zeit (Ankunft am Approach) und Sollzeit (geplante Durchfahrt)
-- **Diskreter Zeit** mit Zeitschritten
-- **Zentraler Leitstelle**, die in jedem Schritt entscheidet, welcher wartende Zug die Engstelle passiert
+Modelliert ein realistisches Engstellen-Szenario mit:
+- **Engstelle** (Bottleneck) mit Kapazität 1 und konfigurierbarer Durchlaufzeit
+- **Mehreren Zügen** mit Release-Zeit (Ankunft) und Sollzeit (Deadline)
+- **Diskreter Zeitsimulation** (Zeitschritte = 1 Minute)
+- **Zentraler Leitstelle** die in jedem Schritt entscheidet, welcher Zug die Engstelle passiert
 
-## Ziel
+## Forschungsbeitrag
 
-Vergleich von Dispatching-Strategien:
-1. **Greedy-Heuristik**: FCFS (First-Come-First-Served), EDD (Earliest Due Date)
-2. **MIP-basiert**: Kurzfristige Optimierung (OR-Tools / HiGHS)
-3. **Reinforcement Learning**: Policy via Stable-Baselines3 (optional)
+Vergleich von **4 Dispatching-Strategien** auf **4 Szenarien** mit realistischen Variationen:
 
-Alle Strategien arbeiten auf demselben Environment → vergleichbar und reproduzierbar.
+| Strategy | Type | Implementation |
+|----------|------|-----------------|
+| **FCFS** | Heuristic | First-Come-First-Served |
+| **EDD** | Heuristic | Earliest Due Date |
+| **MIP** | Optimization | OR-Tools CP-SAT Lookahead (k=10) |
+| **RL** | Learning | PPO (Gymnasium wrapper, 100k steps) |
 
-## Setup
+| Scenario | Arrivals | Deadlines | Trains |
+|----------|----------|-----------|--------|
+| **A** | Uniform | Uniform | 15 |
+| **B** | Uniform | Mixed (tight/loose) | 15 |
+| **C** | Poisson | Uniform | 20 |
+| **D** | Poisson | Mixed | 20 |
 
-### Voraussetzungen
-- Python ≥ 3.10
-- pip
+→ See **RESULTS.md** for detailed experimental findings
+
+## Schnellstart
 
 ### Installation
 
 ```bash
-# Repository klonen oder lokales Projekt öffnen
+# Repository klonen
 cd /path/to/dispatchEnv
 
-# Virtual Environment erstellen (optional, empfohlen)
+# Virtual Environment (empfohlen)
 python -m venv venv
 source venv/bin/activate  # Linux/macOS
-# oder
-venv\Scripts\activate  # Windows
+# oder: venv\Scripts\activate  # Windows
 
 # Dependencies installieren
-pip install -e .
+pip install -r requirements.txt
+```
 
-# Für RL (optional, später):
-pip install -e ".[rl]"
+### 5-Minuten Demo
+
+```bash
+# Alle 4 Strategien auf allen 4 Szenarien
+python engstellensim/scripts/run_scenarios_abcd.py
+
+# Oder einzeln mit Scenario-Parameter:
+python engstellensim/scripts/run_greedy.py A     # Szenario A (Baseline)
+python engstellensim/scripts/run_greedy.py B     # Szenario B (Mixed Deadlines)
+python engstellensim/scripts/run_mip.py C        # Szenario C (Poisson)
+
+# Tests ausführen
+pytest engstellensim/tests/ -v
 ```
 
 ## Projektstruktur
@@ -49,73 +69,38 @@ pip install -e ".[rl]"
 ```
 engstellensim/
 ├── env/
-│   ├── core_env.py          # BottleneckEnv (Kern-Simulator)
-│   ├── scenario.py          # Train-, Scenario-Klassen
-│   └── state_representation.py  # Optional: numerische Obs für RL
+│   ├── core_env.py              # BottleneckEnv (Kern-Simulator)
+│   ├── scenario.py              # Scenario + Train + Bottleneck Klassen
+│   │   ├── create_realistic_scenario()     # Scenario A (Baseline)
+│   │   ├── create_scenario_b()             # Scenario B (Mixed Deadlines)
+│   │   ├── create_scenario_c()             # Scenario C (Poisson)
+│   │   └── create_scenario_d()             # Scenario D (Complex)
+│   ├── env_wrapper.py           # BottleneckEnvGym (Gymnasium interface)
+│   └── state_representation.py  # Optional numerische Observationen
 ├── dispatchers/
-│   ├── greedy.py            # Heuristische Strategien (FCFS, EDD)
-│   ├── mip_dispatcher.py    # Optimierungsbasierte Strategie
-│   └── rl_agent.py          # RL-Wrapper (später)
+│   ├── greedy.py                # FCFS + EDD Heuristiken
+│   ├── mip_dispatcher.py        # OR-Tools CP-SAT Optimizer
+│   └── rl_agent.py              # PPO Training & Evaluation
 ├── evaluation/
-│   ├── kpi.py               # KPI-Berechnung
-│   └── experiments.py       # Experiment-Definitions
-├── configs/
-│   └── scenarios/           # YAML-Szenarios (später)
+│   ├── kpi.py                   # KPI-Berechnung
+│   └── experiments.py           # Experiment-Definitionen
 ├── scripts/
-│   ├── run_greedy.py        # Baseline-Experimente
-│   ├── run_mip.py           # MIP-Experimente
-│   └── run_rl_train.py      # RL-Training (später)
+│   ├── scenario_utils.py        # Central scenario factory (A-D)
+│   ├── run_greedy.py            # Greedy comparison
+│   ├── run_mip.py               # MIP comparison
+│   ├── run_scenarios_abcd.py    # Full comparison (RECOMMENDED)
+│   ├── run_rl_train_extended.py # Multi-seed RL training
+│   └── evaluate_holdout_simple.py # Robustness evaluation
+├── models/
+│   ├── ppo_agent_extended.zip   # Single-seed trained model
+│   └── ppo_agent_multiseed.zip  # Multi-seed trained model
 └── tests/
-    └── test_env_basic.py    # Pytest-Tests
+    └── test_env_basic.py        # 15 unit tests (all passing)
 
-pyproject.toml              # Projekt-Konfiguration
-README.md                   # Diese Datei
-```
-
-## Schnellstart
-
-### 1. Greedy Dispatcher testen
-
-```bash
-python -m engstellensim.scripts.run_greedy
-```
-
-**Output:**
-- Zwei Strategien (FCFS, EDD) auf identischem Szenario mit Seed 42
-- KPIs: durchschnittliche Verspätung, P95, max, Durchsatz
-
-### 2. Tests ausführen
-
-```bash
-pytest engstellensim/tests/ -v
-```
-
-### 3. Eigenes Szenario erstellen
-
-```python
-from engstellensim.env.scenario import Scenario, Train, Bottleneck
-from engstellensim.env.core_env import BottleneckEnv
-from engstellensim.dispatchers.greedy import GreedyDispatcher
-
-# Züge definieren
-trains = [
-    Train(id=0, release_time=0, scheduled_slot=5),
-    Train(id=1, release_time=3, scheduled_slot=8),
-]
-
-# Engstelle definieren
-bottleneck = Bottleneck(capacity=1, travel_time=2, safety_margin=1)
-
-# Szenario erstellen
-scenario = Scenario(trains=trains, bottleneck=bottleneck, time_horizon=50)
-
-# Environment + Dispatcher
-env = BottleneckEnv(scenario)
-dispatcher = GreedyDispatcher(env, strategy="edd")
-
-# Simulieren
-stats = dispatcher.run_episode()
-print(stats)
+RESULTS.md                  # Complete experimental results
+PHASES_5_3_TO_6.md         # Phase documentation
+PROJECT_MASTER_PLAN.md     # Overall roadmap
+pyproject.toml             # Project configuration
 ```
 
 ## Kern-Konzepte
@@ -123,82 +108,183 @@ print(stats)
 ### BottleneckEnv
 
 ```python
+from engstellensim.env.scenario import create_realistic_scenario
+from engstellensim.env.core_env import BottleneckEnv
+
+scenario = create_realistic_scenario(num_trains=15, seed=42)
 env = BottleneckEnv(scenario)
 
-# Episode starten
-obs = env.reset()
+# Episode
+obs_dict = env.reset()
+while not done:
+    train_id = choose_dispatch_decision(obs_dict, waiting_trains)
+    obs_dict, reward, done, info = env.step(train_id)
 
-# Schritt ausführen
-action = train_id_to_dispatch  # oder None
-obs, reward, done, info = env.step(action)
-
-# Nach Episode: KPIs
-stats = env.get_completion_stats()
+stats = env.compute_stats()  # KPIs: avg_delay, p95, max, etc.
 ```
 
-**Observation (Dictionary):**
-- `time`: Aktuelle Zeitschritte
-- `bottleneck_free`: Boolean, ist Engstelle verfügbar?
-- `waiting_trains`: Liste wartender Zug-IDs
-- `train_info`: Info pro Zug (Status, Verspätung, etc.)
+**State (obs_dict)**:
+- `time`: Current time step
+- `bottleneck_free`: Is bottleneck available?
+- `waiting_trains`: List of waiting train IDs
+- `train_info`: Per-train status & metrics
 
-**Action:**
-- `int` (Zug-ID) → Zug in Engstelle schicken
-- `None` → keine Aktion, abwarten
+**Action**:
+- `int`: Dispatch train with this ID
+- `None`: Wait (bottleneck busy)
 
-**Reward:**
-- +10 − delay*0.5 bei Zug-Vollendung
-- −1 Penalty für Idle-Zeit (Engstelle frei, Züge warten)
+**Reward** (for RL):
+- `+10 - delay*0.5` when train completes
+- `-0.01` per step (efficiency penalty)
 
-### Train Status
+### Train Lifecycle
 
 ```
 NOT_ARRIVED → WAITING → IN_BOTTLENECK → DONE
 ```
 
-- **NOT_ARRIVED**: Zug kommt noch nicht an (t < release_time)
-- **WAITING**: Zug steht am Approach, ready für Engstelle
-- **IN_BOTTLENECK**: Zug traversiert Engstelle (Dauer = travel_time)
-- **DONE**: Zug hat Engstelle verlassen
+- **NOT_ARRIVED**: t < release_time
+- **WAITING**: Ready at approach, waiting for dispatcher
+- **IN_BOTTLENECK**: Traversing (duration = travel_time)
+- **DONE**: Exited, delay = exit_time - scheduled_slot
 
 ### KPIs
 
-Nach jeder Simulation:
-- **avg_delay**: Durchschnittliche Verspätung (in Zeitschritten)
-- **p95_delay**: 95%-Perzentil der Verspätungen
-- **max_delay**: Maximale Verspätung
-- **throughput**: Züge pro Zeitschritt
-- **completed_trains**: Anzahl abgeschlossener Züge
+Per episode:
+- **avg_delay**: Mean delay (primary metric)
+- **p95_delay**: 95th percentile
+- **max_delay**: Maximum delay
+- **throughput**: Trains/step
+- **completed_trains**: Count of finished trains
+
+## Strategien
+
+### Greedy (FCFS / EDD)
+
+```python
+from engstellensim.dispatchers.greedy import GreedyDispatcher
+env = BottleneckEnv(scenario)
+dispatcher = GreedyDispatcher(env, strategy="edd")  # or "fcfs"
+stats = dispatcher.run_episode()
+```
+
+- **FCFS**: Dispatch oldest waiting train
+- **EDD**: Dispatch train with earliest deadline
+
+### MIP (Receding Horizon)
+
+```python
+from engstellensim.dispatchers.mip_dispatcher import MIPDispatcher
+env = BottleneckEnv(scenario)
+dispatcher = MIPDispatcher(env, horizon_k=10)
+stats = dispatcher.run_episode()
+```
+
+- Lookahead optimization: Consider next k trains
+- Cost model: delay + impact on others
+- OR-Tools CP-SAT solver
+- Robust fallback to EDD if solver fails
+
+### RL (PPO with Gymnasium)
+
+```python
+from engstellensim.env.env_wrapper import BottleneckEnvGym
+from stable_baselines3 import PPO
+
+env = BottleneckEnvGym(scenario)
+model = PPO("MlpPolicy", env, ...)
+model.learn(total_timesteps=100000)
+model.save("my_agent.zip")
+
+# Later:
+model = PPO.load("my_agent.zip")
+obs, _ = env.reset()
+action, _ = model.predict(obs)
+```
+
+## Experiment Ergebnisse
+
+**Scenario A (Baseline - Uniform)**:
+```
+FCFS: 4.60 avg delay (baseline)
+EDD:  3.87 (-15.9%) ✓
+MIP:  3.87 (converges to EDD)
+RL:   2.27 (-41.4% on training seed)
+```
+
+**Scenario B (Mixed Deadlines)**:
+```
+FCFS: 3.93 avg delay
+EDD:  2.53 (-35.6%) ✓✓
+MIP:  2.53 (converges to EDD)
+```
+
+**Key Finding**: Deadline urgency (tight vs loose) drives strategy performance more than arrival patterns.
+
+→ See **RESULTS.md** for complete results across all scenarios
 
 ## Design-Prinzipien
 
-- **Schlank**: Keine externen Tools (SUMO, Flatland), reine Python-Simulation
-- **Deterministisch**: Bei Seed ist Verhalten reproduzierbar
-- **Vergleichbar**: Alle Strategien nutzen dasselbe Environment
-- **Testbar**: Vollständige Unit-Tests, kleine Komponenten
-- **Lesbar**: Klare Namen, minimale Komplexität
+- ✅ **Schlank**: Pure Python, keine SUMO/Flatland
+- ✅ **Fair**: Alle Strategien auf identischem Environment
+- ✅ **Deterministisch**: Reproducible with seed control
+- ✅ **Testbar**: 15 unit tests, all passing
+- ✅ **Dokumentiert**: Comprehensive docstrings
+- ✅ **Produktiv-reif**: Error handling, fallbacks, logging
 
-## Nächste Schritte
+## Testing
 
-### Phase 2: MIP-Dispatcher (in Arbeit)
-- Formulierung eines Slot-Zuweisungsproblems
-- Integration mit OR-Tools oder HiGHS
-- Script `run_mip.py`
+```bash
+# All tests
+pytest engstellensim/tests/ -v
 
-### Phase 3: RL-Agent (optional)
-- Gymnasium-Wrapper
-- Training mit PPO
-- Script `run_rl_train.py`
+# Specific test
+pytest engstellensim/tests/test_env_basic.py::TestTrainStatusTransitions -v
 
-### Phase 4: Dokumentation & Thesis
-- Methoden-Beschreibung
-- Experimental Setup
-- Ergebnisse
+# With coverage
+pytest --cov=engstellensim engstellensim/tests/
+```
+
+**Status**: ✅ All 15 tests passing
+
+## Reproduzierbarkeit
+
+Alle Ergebnisse sind reproduzierbar mit:
+
+```bash
+# Genau die im Paper beschriebenen Ergebnisse
+python engstellensim/scripts/run_scenarios_abcd.py
+
+# Mit zufälligen Seeds für Robustheit
+python engstellensim/scripts/evaluate_holdout_simple.py
+```
+
+Seed-Werte dokumentiert, git history clean.
+
+## Dependencies
+
+Minimal, production-ready:
+- `numpy` - numerics
+- `ortools` - MIP solver (optional für MIP strategy)
+- `gymnasium` - RL environment interface (optional für RL)
+- `stable-baselines3` - PPO algorithm (optional für RL)
+- `pytest` - testing
+
+## Für die Thesis
+
+Relevant sections:
+- **Methods**: See `engstellensim/env/core_env.py` and strategy implementations
+- **Experiments**: See `engstellensim/scripts/run_scenarios_abcd.py`
+- **Results**: See `RESULTS.md`
+- **Code Quality**: See tests + docstrings
+
+All modular, reusable, cite-able.
 
 ## Lizenz
 
-(TBD)
+(Specify as needed for thesis submission)
 
-## Kontakt
+---
 
-(TBD)
+**Questions?** See inline docstrings or `RESULTS.md` for interpretation.
+
