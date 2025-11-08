@@ -1,0 +1,24 @@
+scenario:
+  name: "L"
+  description: "Hybrid Network - Two sequential bottlenecks"
+  num_trains: 25
+
+arrivals:
+  type: "poisson"
+  parameters:
+    lambda: 1.8
+
+deadlines:
+  type: "bimodal"
+  parameters:
+    high_prob: 0.5
+    high_offset: 2
+    low_offset: 20
+    base_offset: 3
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 110

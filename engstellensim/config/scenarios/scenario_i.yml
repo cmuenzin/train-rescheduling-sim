@@ -1,0 +1,24 @@
+scenario:
+  name: "I"
+  description: "Multi-Wave - 4 arrival waves with mixed deadlines"
+  num_trains: 32
+
+arrivals:
+  type: "poisson"
+  parameters:
+    lambda: 3.2
+
+deadlines:
+  type: "bimodal"
+  parameters:
+    high_prob: 0.5
+    high_offset: 1
+    low_offset: 15
+    base_offset: 2
+
+bottleneck:
+  capacity: 1
+  travel_time: 2
+  safety_margin: 1
+
+time_horizon_buffer: 120

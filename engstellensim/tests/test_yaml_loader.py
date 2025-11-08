@@ -61,6 +61,26 @@ class TestYAMLScenarioLoader:
         scenario = loader.load_scenario("h", seed=42)
         assert len(scenario.trains) == 15
     
+    def test_load_scenario_i(self, loader):
+        """Test loading scenario I."""
+        scenario = loader.load_scenario("i", seed=42)
+        assert len(scenario.trains) == 32
+    
+    def test_load_scenario_j(self, loader):
+        """Test loading scenario J."""
+        scenario = loader.load_scenario("j", seed=42)
+        assert len(scenario.trains) == 20
+    
+    def test_load_scenario_k(self, loader):
+        """Test loading scenario K."""
+        scenario = loader.load_scenario("k", seed=42)
+        assert len(scenario.trains) == 22
+    
+    def test_load_scenario_l(self, loader):
+        """Test loading scenario L."""
+        scenario = loader.load_scenario("l", seed=42)
+        assert len(scenario.trains) == 25
+    
     def test_trains_have_valid_attributes(self, loader):
         """Test that loaded trains have all required attributes."""
         scenario = loader.load_scenario("a", seed=42)
@@ -112,8 +132,8 @@ class TestYAMLScenarioLoader:
             loader.load_scenario("nonexistent", seed=42)
     
     def test_all_scenarios_load_successfully(self, loader):
-        """Test that all A-H scenarios load without errors."""
-        for scenario_name in ["a", "b", "c", "d", "e", "f", "g", "h"]:
+        """Test that all A-L scenarios load without errors."""
+        for scenario_name in ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]:
             scenario = loader.load_scenario(scenario_name, seed=42)
             assert isinstance(scenario, Scenario)
             assert len(scenario.trains) > 0

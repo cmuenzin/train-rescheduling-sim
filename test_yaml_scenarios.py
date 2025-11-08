@@ -10,7 +10,7 @@ def test_yaml_scenarios_load():
     config_dir = Path(__file__).parent / "engstellensim" / "config" / "scenarios"
     loader = YAMLScenarioLoader(str(config_dir))
     
-    scenarios = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    scenarios = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]
     
     print(f"\n{'='*60}")
     print("YAML Scenario Loading Test")
