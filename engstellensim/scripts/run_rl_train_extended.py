@@ -151,22 +151,33 @@ def train_rl_extended(num_steps: int = 100000, seed: int = 42):
 
 
 def evaluate_trained_agent(model, scenario, num_episodes: int = 10):
-    """Evaluate the trained agent."""
+    """
+    Evaluate the trained agent and return actual delay metrics.
+    
+    Returns:
+        Dict with 'avg_delay', 'p95_delay', 'max_delay' metrics
+    """
     env = BottleneckEnvGym(scenario)
 
-    rewards = []
+    delays = []
     for ep in range(num_episodes):
         obs, _ = env.reset()
-        episode_reward = 0
         done = False
         while not done:
             action, _ = model.predict(obs, deterministic=True)
             obs, reward, terminated, truncated, info = env.step(action)
-            episode_reward += reward
             done = terminated or truncated
-        rewards.append(episode_reward)
+        
+        # Get actual delays from core environment
+        stats = env.core_env.compute_stats()
+        delays.append(stats['avg_delay'])
 
-    return np.mean(rewards), np.std(rewards)
+    return {
+        'avg_delay': np.mean(delays),
+        'std_delay': np.std(delays),
+        'p95_delay': np.percentile(delays, 95) if len(delays) > 1 else delays[0],
+        'max_delay': np.max(delays),
+    }
 
 
 if __name__ == "__main__":
@@ -181,14 +192,21 @@ if __name__ == "__main__":
         model, env, scenario, stats_fcfs, stats_edd = result
 
         print("\n" + "=" * 70)
-        print("Evaluating Trained Agent")
+        print("Evaluating Trained Agent (Multi-Seed)")
         print("=" * 70)
 
-        mean_reward, std_reward = evaluate_trained_agent(model, scenario, num_episodes=10)
-        print(f"\nRL Agent Performance:")
-        print(f"  Avg Reward: {mean_reward:.2f} +/- {std_reward:.2f}")
+        stats_rl = evaluate_trained_agent(model, scenario, num_episodes=10)
+        print(f"\nRL Agent Performance (on initial seed 42):")
+        print(f"  Avg Delay: {stats_rl['avg_delay']:.2f}")
+        print(f"  P95 Delay: {stats_rl['p95_delay']:.2f}")
+        print(f"  Max Delay: {stats_rl['max_delay']:.2f}")
 
-        print(f"\nComparison Summary:")
-        print(f"  FCFS Delay: {stats_fcfs['avg_delay']:.2f}")
-        print(f"  EDD Delay:  {stats_edd['avg_delay']:.2f}")
-        print(f"  (RL reward is relative to environment penalty structure)")
+        print(f"\nComparison Summary (on seed 42):")
+        print(f"  FCFS:       {stats_fcfs['avg_delay']:.2f} avg delay")
+        print(f"  EDD:        {stats_edd['avg_delay']:.2f} avg delay")
+        print(f"  RL (multi): {stats_rl['avg_delay']:.2f} avg delay")
+        
+        rl_vs_edd = ((stats_edd['avg_delay'] - stats_rl['avg_delay']) / stats_edd['avg_delay']) * 100
+        print(f"\n✓ RL vs EDD: {rl_vs_edd:+.1f}% improvement")
+        print(f"\n💡 Note: This agent was trained on RANDOM seeds!")
+        print(f"   Use evaluate_rl_holdout.py to test generalization on hold-out seeds.")
