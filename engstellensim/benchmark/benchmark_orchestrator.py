@@ -90,13 +90,13 @@ class BenchmarkOrchestrator:
                     dispatcher = dispatcher_config(env) if callable(dispatcher_config) else dispatcher_config
                     
                     # Run simulation
-                    obs, _ = env.reset()
+                    obs_dict = env.reset()
                     total_trains = len(env.trains)
                     done = False
                     steps = 0
                     
                     while not done and steps < 1000:  # Max steps guard
-                        action = dispatcher.decide(env)
+                        action = dispatcher.dispatch()
                         obs, reward, done, truncated, info = env.step(action)
                         steps += 1
                         done = done or truncated
@@ -187,8 +187,7 @@ class BenchmarkOrchestrator:
                 for seed in seeds:
                     try:
                         scenario = self.loader.load_scenario(scenario_name, seed=seed)
-                        core_env = BottleneckEnv(scenario)
-                        gym_env = BottleneckEnvGym(core_env)
+                        gym_env = BottleneckEnvGym(scenario)
                         
                         # Run episode
                         obs, _ = gym_env.reset()
@@ -201,8 +200,8 @@ class BenchmarkOrchestrator:
                             steps += 1
                             done = done or truncated
                         
-                        stats = core_env.get_completion_stats()
-                        total_trains = len(core_env.trains)
+                        stats = gym_env.core_env.get_completion_stats()
+                        total_trains = len(gym_env.core_env.trains)
                         
                         result = BenchmarkResult(
                             scenario_name=scenario_name,
