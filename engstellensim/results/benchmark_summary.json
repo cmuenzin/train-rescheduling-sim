@@ -43,6 +43,28 @@
       "max": 37.0
     }
   },
+  "MIP": {
+    "num_evaluations": 12,
+    "success_rate": 1.0,
+    "completion_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "avg_delay": {
+      "mean": 6.798051346801347,
+      "std": 6.196235703036748,
+      "min": 0.3333333333333333,
+      "max": 18.533333333333335
+    },
+    "max_delay": {
+      "mean": 17.5,
+      "std": 12.298373876248844,
+      "min": 2.0,
+      "max": 40.0
+    }
+  },
   "RL-BASELINE": {
     "num_evaluations": 15,
     "success_rate": 0.6666666666666666,

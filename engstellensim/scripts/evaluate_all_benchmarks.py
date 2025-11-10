@@ -18,6 +18,7 @@ from stable_baselines3 import PPO
 
 from engstellensim.benchmark import BenchmarkOrchestrator
 from engstellensim.dispatchers.greedy import GreedyDispatcher
+from engstellensim.dispatchers.mip_dispatcher import MIPDispatcher
 from engstellensim.dispatchers.constraint_dispatcher import ConstraintDispatcher
 from engstellensim.dispatchers.adaptive_dispatcher import AdaptiveDispatcher
 from engstellensim.rl import get_config
@@ -28,6 +29,7 @@ def get_classical_dispatchers():
     return {
         "FCFS": lambda env: GreedyDispatcher(env, strategy="fcfs"),
         "EDD": lambda env: GreedyDispatcher(env, strategy="edd"),
+        "MIP": lambda env: MIPDispatcher(env, horizon_k=5),
         # Note: Constraint & Adaptive dispatchers use .decide() interface (Option 3)
         # and don't have .run_episode() method yet. Skipping for now.
         # "Constraint": lambda env: ConstraintDispatcher(env),
@@ -53,11 +55,11 @@ def load_rl_agents():
             try:
                 agent = PPO.load(str(model_path))
                 agents[f"RL-{strategy.upper()}"] = (agent, str(model_path))
-                print(f"✓ Loaded {strategy} agent from {model_path}")
+                print(f"[OK] Loaded {strategy} agent from {model_path}")
             except Exception as e:
-                print(f"✗ Failed to load {strategy} agent: {e}")
+                print(f"[ERROR] Failed to load {strategy} agent: {e}")
         else:
-            print(f"⚠️  Agent not found: {model_path}")
+            print(f"[WARNING] Agent not found: {model_path}")
     
     return agents
 
