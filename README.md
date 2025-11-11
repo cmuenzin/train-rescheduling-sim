@@ -270,21 +270,10 @@ Minimal, production-ready:
 - `stable-baselines3` - PPO algorithm (optional für RL)
 - `pytest` - testing
 
-## Für die Thesis
+## Thesis Outptus
 
 Relevant sections:
 - **Methods**: See `engstellensim/env/core_env.py` and strategy implementations
 - **Experiments**: See `engstellensim/scripts/run_scenarios_abcd.py`
 - **Results**: See `RESULTS.md`
-- **Code Quality**: See tests + docstrings
-
-All modular, reusable, cite-able.
-
-## Lizenz
-
-(Specify as needed for thesis submission)
-
----
-
-**Questions?** See inline docstrings or `RESULTS.md` for interpretation.
 
