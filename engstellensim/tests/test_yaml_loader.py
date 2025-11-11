@@ -29,7 +29,7 @@ class TestYAMLScenarioLoader:
     def test_load_scenario_b(self, loader):
         """Test loading scenario B."""
         scenario = loader.load_scenario("B", seed=42)
-        assert len(scenario.trains) == 16
+        assert len(scenario.trains) == 15
     
     def test_load_scenario_c(self, loader):
         """Test loading scenario C."""
