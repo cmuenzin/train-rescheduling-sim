@@ -613,3 +613,13 @@ python engstellensim/scripts/run_rl_strategy_conservative.py
 - Additional RL training (infrastructure complete)
 
 ---
+
+## 🔧 Technical Debt & Future Work
+
+**TODO: Make MIP horizon_k configurable**
+- Current: `horizon_k` is hardcoded in `evaluate_all_benchmarks.py` line 29
+- Issue: Cannot easily test different lookahead values (k=5, 10, 15, etc.)
+- Solution: Add `horizon_k` as CLI parameter to benchmark script
+- Impact: Would enable systematic k-value optimization in future phases
+
+---
