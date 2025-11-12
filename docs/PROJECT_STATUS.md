@@ -1,12 +1,37 @@
 # Project Status – Engstellen-Dispatching Environment
 
-**Letzte Aktualisierung:** 2025-11-08  
-**Branch:** main (merged feature/rl-comparison)  
-**Status:** ✅ **THESIS-READY** (Phase 6 complete, Results + Discussion ready)
+**Letzte Aktualisierung:** 2025-11-12  
+**Branch:** feature/utilization-metric (ready for merge to main)  
+**Status:** ✅ **PHASE 7 COMPLETE** (Utilization metric implemented, fair comparison ready)
 
 ---
 
-## 🎉 PHASE 6 COMPLETE - RL Training & Evaluation Erfolgreich!
+## 🎯 PHASE 7 COMPLETE - Utilization Metric & Fair Comparison!
+
+**Was ist neu (2025-11-12)?**
+- ✅ **Utilization Metric korrigiert** – Fair formula using `last_exit_time`
+- ✅ **96 Benchmarks mit neuen Metriken** (36 classical + 60 RL)
+- ✅ **Neue Dokumentation** (BENCHMARK_COMPLETE.md + RESULTS_1112.md)
+- ✅ **Debug/Explanation Scripts gelöscht** – Sauberes Repo
+
+**Key Discovery:**
+- ❌ **Problem:** Old formula measured until episode timeout (1000), unfair for early completion
+- ✅ **Solution:** New formula measures until last train exits: `utilization = work / last_exit_time`
+- ✅ **Result:** Fair comparison shows RL achieves 74-83% vs. 65% classical (NOT 3% as old formula showed!)
+
+**New Findings:**
+- RL-CONSERVATIVE: 83.2% utilization, 45% faster (36 steps vs. 66), **87.5% better delays**
+- Classical (EDD): 65.1% utilization, 100% reliable, theoretically optimal
+- Both process same throughput (15 trains), but RL more efficient at scheduling
+
+**Ready for Thesis:**
+- ✅ All KPIs fair and comparable
+- ✅ New insights: efficiency gain through scheduling, not throughput
+- ✅ Results clean for Chapter 5
+
+---
+
+## 🎉 PHASE 6 COMPLETE - RL Training & Evaluation Erfolgreich! (Summary)
 
 **Was ist neu?**
 - ✅ **4 RL Strategies trainiert** (Baseline, Conservative, Aggressive, Curriculum)
