@@ -1,0 +1,4 @@
+Strategy,AVG-Delay [dt],p95-Delay [dt],max-Delay [dt],Utilization [%],Completion [%],Success Rate [%],Delta vs FCFS,n_evaluations
+FCFS,2.89,11.00,13.00,65.5,100.0,100.0,0.0%,1
+EDD,2.89,11.00,13.00,65.5,100.0,100.0,0.0%,1
+MIP,2.89,11.00,13.00,65.5,100.0,100.0,0.0%,1

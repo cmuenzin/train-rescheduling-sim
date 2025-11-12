@@ -40,6 +40,7 @@ class BenchmarkResult:
     last_exit_time: int  # Time when last train exited bottleneck
     steps: int  # Simulation final_time (may differ from last_exit_time for RL)
     timestamp: str
+    raw_delays: List[float] = None  # For multi-seed p95 recalculation (optional)
 
 
 class BenchmarkOrchestrator:
@@ -121,6 +122,7 @@ class BenchmarkOrchestrator:
                         last_exit_time=stats.get("last_exit_time", 0),
                         steps=steps,
                         timestamp=datetime.now().isoformat(),
+                        raw_delays=stats.get("raw_delays", []),
                     )
                     
                     results.append(result)
@@ -149,6 +151,7 @@ class BenchmarkOrchestrator:
                         last_exit_time=0,
                         steps=0,
                         timestamp=datetime.now().isoformat(),
+                        raw_delays=[],
                     )
                     results.append(result)
                     self.results.append(result)
@@ -227,6 +230,7 @@ class BenchmarkOrchestrator:
                             last_exit_time=stats.get("last_exit_time", 0),
                             steps=steps,
                             timestamp=datetime.now().isoformat(),
+                            raw_delays=stats.get("raw_delays", []),
                         )
                         scenario_results.append(result)
                         self.results.append(result)
@@ -393,3 +397,31 @@ class BenchmarkOrchestrator:
             json.dump(results_dicts, f, indent=2)
         
         print(f"✓ Results saved to {output_file}")
+    
+    def generate_scenario_reports(self, output_dir: Path) -> None:
+        """Generate per-scenario comparison reports.
+        
+        Creates CSV files for each scenario with all dispatchers compared.
+        Also generates cross-scenario summary table.
+        Automatically runs after evaluation completes.
+        
+        Args:
+            output_dir: Directory for scenario reports
+        """
+        from engstellensim.evaluation.scenario_reports import generate_all_scenario_reports
+        from engstellensim.evaluation.cross_scenario_summary import generate_cross_scenario_summary
+        
+        print("\n📊 Generating scenario-wise comparison reports...")
+        results_file = output_dir.parent / "benchmark_results.json"
+        reports_dir = output_dir.parent / "scenario_reports"
+        
+        if results_file.exists():
+            # Per-scenario detailed reports
+            count = generate_all_scenario_reports(results_file, reports_dir)
+            print(f"✓ Generated {count} scenario reports in {reports_dir}")
+            
+            # Cross-scenario summary
+            summary_path = reports_dir / "_cross_scenario_summary.csv"
+            generate_cross_scenario_summary(results_file, summary_path)
+        else:
+            print(f"⚠ Warning: Could not find {results_file} for report generation")

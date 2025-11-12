@@ -127,6 +127,9 @@ def main():
         json.dump(summary, f, indent=2)
     print(f"✓ Summary saved to {summary_path}")
     
+    # Generate scenario-wise comparison reports
+    orchestrator.generate_scenario_reports(results_dir)
+    
     print("\n" + "="*80)
     print("BENCHMARK COMPLETE")
     print("="*80)
@@ -134,6 +137,7 @@ def main():
     print(f"  - benchmark_comparison.csv (all results)")
     print(f"  - benchmark_summary.json (summary statistics)")
     print(f"  - benchmark_results.json (detailed results)")
+    print(f"  - scenario_reports/*.csv (per-scenario comparison tables)")
     print("\nNext: Use these results for thesis tables and analysis!")
 
 

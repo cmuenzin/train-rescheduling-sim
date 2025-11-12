@@ -1,0 +1,8 @@
+Strategy,AVG-Delay [dt],p95-Delay [dt],max-Delay [dt],Utilization [%],Completion [%],Success Rate [%],Delta vs FCFS,n_evaluations
+FCFS,0.67,3.00,3.00,62.5,100.0,100.0,0.0%,1
+EDD,0.67,3.00,3.00,62.5,100.0,100.0,0.0%,1
+MIP,0.67,3.00,3.00,62.5,100.0,100.0,0.0%,1
+RL-BASELINE,0.03,0.00,1.00,77.2,100.0,80.0,-95.0%,5
+RL-CONSERVATIVE,0.22,3.00,3.00,77.1,100.0,60.0,-66.7%,5
+RL-AGGRESSIVE,0.07,0.00,2.00,77.4,100.0,60.0,-90.0%,5
+RL-CURRICULUM,0.01,0.00,1.00,77.9,100.0,100.0,-98.0%,5
