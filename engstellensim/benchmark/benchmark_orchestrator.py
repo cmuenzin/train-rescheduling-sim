@@ -36,6 +36,7 @@ class BenchmarkResult:
     avg_delay: float
     max_delay: float
     p95_delay: float
+    utilization: float  # Bottleneck utilization (%)
     steps: int
     timestamp: str
 
@@ -115,6 +116,7 @@ class BenchmarkOrchestrator:
                         avg_delay=stats["avg_delay"],
                         max_delay=stats["max_delay"],
                         p95_delay=stats["p95_delay"],
+                        utilization=stats.get("utilization", 0.0),
                         steps=steps,
                         timestamp=datetime.now().isoformat(),
                     )
@@ -125,7 +127,7 @@ class BenchmarkOrchestrator:
                     print(f"  {dispatcher_name:15} | "
                           f"Completed: {stats['completed_trains']:2}/{total_trains:2} | "
                           f"Avg Delay: {stats['avg_delay']:6.2f} | "
-                          f"Max Delay: {stats['max_delay']:6.2f}")
+                          f"Util: {stats.get('utilization', 0.0)*100:5.1f}%")
                 
                 except Exception as e:
                     print(f"  {dispatcher_name:15} | ERROR: {e}")
@@ -141,6 +143,7 @@ class BenchmarkOrchestrator:
                         avg_delay=0.0,
                         max_delay=0.0,
                         p95_delay=0.0,
+                        utilization=0.0,
                         steps=0,
                         timestamp=datetime.now().isoformat(),
                     )
@@ -217,6 +220,7 @@ class BenchmarkOrchestrator:
                             avg_delay=stats["avg_delay"],
                             max_delay=stats["max_delay"],
                             p95_delay=stats["p95_delay"],
+                            utilization=stats.get("utilization", 0.0),
                             steps=steps,
                             timestamp=datetime.now().isoformat(),
                         )
@@ -229,8 +233,10 @@ class BenchmarkOrchestrator:
                 if scenario_results:
                     avg_delay = np.mean([r.avg_delay for r in scenario_results])
                     std_delay = np.std([r.avg_delay for r in scenario_results])
+                    avg_util = np.mean([r.utilization for r in scenario_results])
                     print(f"  {strategy_name:20} | "
                           f"Avg Delay: {avg_delay:6.2f} ± {std_delay:5.2f} | "
+                          f"Util: {avg_util*100:5.1f}% | "
                           f"Completion: {np.mean([r.completion_rate for r in scenario_results]):.1%}")
             
             print()
@@ -260,7 +266,7 @@ class BenchmarkOrchestrator:
         # Generate CSV
         fieldnames = [
             "scenario", "dispatcher", "type", "completion_rate",
-            "avg_delay", "max_delay", "p95_delay", "success"
+            "avg_delay", "max_delay", "p95_delay", "utilization", "success"
         ]
         
         csv_lines = [",".join(fieldnames)]
@@ -274,7 +280,7 @@ class BenchmarkOrchestrator:
                     f"{result.scenario_name},{result.dispatcher_name},"
                     f"{result.strategy_type},{result.completion_rate:.3f},"
                     f"{result.avg_delay:.2f},{result.max_delay:.2f},"
-                    f"{result.p95_delay:.2f},{result.success}"
+                    f"{result.p95_delay:.2f},{result.utilization:.4f},{result.success}"
                 )
         
         csv_content = "\n".join(csv_lines)
@@ -311,6 +317,7 @@ class BenchmarkOrchestrator:
             completion_rates = [r.completion_rate for r in results_list]
             avg_delays = [r.avg_delay for r in results_list]
             max_delays = [r.max_delay for r in results_list]
+            utilizations = [r.utilization for r in results_list]
             success_count = sum(1 for r in results_list if r.success)
             
             summary[dispatcher_name] = {
@@ -334,12 +341,18 @@ class BenchmarkOrchestrator:
                     "min": float(np.min(max_delays)),
                     "max": float(np.max(max_delays)),
                 },
+                "utilization": {
+                    "mean": float(np.mean(utilizations)),
+                    "std": float(np.std(utilizations)),
+                    "min": float(np.min(utilizations)),
+                    "max": float(np.max(utilizations)),
+                },
             }
         
         # Print report
         print("Dispatcher Performance Summary:\n")
-        print(f"{'Dispatcher':<20} {'Success':<12} {'Completion':<15} {'Avg Delay':<15} {'Max Delay':<15}")
-        print("-" * 77)
+        print(f"{'Dispatcher':<20} {'Success':<12} {'Completion':<15} {'Avg Delay':<15} {'Utilization':<15}")
+        print("-" * 85)
         
         for dispatcher_name in sorted(summary.keys()):
             stats = summary[dispatcher_name]
@@ -348,7 +361,7 @@ class BenchmarkOrchestrator:
                 f"{stats['success_rate']:.1%}         "
                 f"{stats['completion_rate']['mean']:.1%}         "
                 f"{stats['avg_delay']['mean']:>6.2f}±{stats['avg_delay']['std']:<5.2f} "
-                f"{stats['max_delay']['mean']:>6.2f}±{stats['max_delay']['std']:<5.2f}"
+                f"{stats['utilization']['mean']*100:>6.1f}%"
             )
         
         return summary

@@ -22,6 +22,7 @@ def compute_kpis(completion_stats: Dict[str, Any]) -> Dict[str, float]:
         "p95_delay": completion_stats.get("p95_delay", 0.0),
         "max_delay": completion_stats.get("max_delay", 0.0),
         "throughput": completion_stats.get("throughput", 0.0),
+        "utilization": completion_stats.get("utilization", 0.0),
         "completion_rate": completion_stats.get("completed_trains", 0) / max(
             completion_stats.get("total_trains", 1), 1
         ),
