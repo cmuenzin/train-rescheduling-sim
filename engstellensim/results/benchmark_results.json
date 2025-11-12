@@ -12,8 +12,9 @@
     "max_delay": 3,
     "p95_delay": 3,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.867176"
+    "timestamp": "2025-11-12T10:09:49.542253"
   },
   {
     "scenario_name": "scenario_A",
@@ -28,8 +29,9 @@
     "max_delay": 3,
     "p95_delay": 3,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.869837"
+    "timestamp": "2025-11-12T10:09:49.544349"
   },
   {
     "scenario_name": "scenario_A",
@@ -44,8 +46,9 @@
     "max_delay": 3,
     "p95_delay": 3,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.872201"
+    "timestamp": "2025-11-12T10:09:49.546511"
   },
   {
     "scenario_name": "scenario_B",
@@ -60,8 +63,9 @@
     "max_delay": 13,
     "p95_delay": 11,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.877016"
+    "timestamp": "2025-11-12T10:09:49.551126"
   },
   {
     "scenario_name": "scenario_B",
@@ -76,8 +80,9 @@
     "max_delay": 2,
     "p95_delay": 2,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.879758"
+    "timestamp": "2025-11-12T10:09:49.553144"
   },
   {
     "scenario_name": "scenario_B",
@@ -92,8 +97,9 @@
     "max_delay": 2,
     "p95_delay": 2,
     "utilization": 0.625,
+    "last_exit_time": 48,
     "steps": 48,
-    "timestamp": "2025-11-12T10:01:50.882188"
+    "timestamp": "2025-11-12T10:09:49.555272"
   },
   {
     "scenario_name": "scenario_C",
@@ -108,8 +114,9 @@
     "max_delay": 13,
     "p95_delay": 11,
     "utilization": 0.6545454545454545,
+    "last_exit_time": 55,
     "steps": 55,
-    "timestamp": "2025-11-12T10:01:50.887407"
+    "timestamp": "2025-11-12T10:09:49.560128"
   },
   {
     "scenario_name": "scenario_C",
@@ -124,8 +131,9 @@
     "max_delay": 13,
     "p95_delay": 11,
     "utilization": 0.6545454545454545,
+    "last_exit_time": 55,
     "steps": 55,
-    "timestamp": "2025-11-12T10:01:50.890181"
+    "timestamp": "2025-11-12T10:09:49.563061"
   },
   {
     "scenario_name": "scenario_C",
@@ -140,8 +148,9 @@
     "max_delay": 13,
     "p95_delay": 11,
     "utilization": 0.6545454545454545,
+    "last_exit_time": 55,
     "steps": 55,
-    "timestamp": "2025-11-12T10:01:50.894398"
+    "timestamp": "2025-11-12T10:09:49.565861"
   },
   {
     "scenario_name": "scenario_D",
@@ -156,8 +165,9 @@
     "max_delay": 22,
     "p95_delay": 13,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.900299"
+    "timestamp": "2025-11-12T10:09:49.571217"
   },
   {
     "scenario_name": "scenario_D",
@@ -172,8 +182,9 @@
     "max_delay": 13,
     "p95_delay": 13,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.903496"
+    "timestamp": "2025-11-12T10:09:49.574236"
   },
   {
     "scenario_name": "scenario_D",
@@ -188,8 +199,9 @@
     "max_delay": 13,
     "p95_delay": 13,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.907143"
+    "timestamp": "2025-11-12T10:09:49.577519"
   },
   {
     "scenario_name": "scenario_E",
@@ -204,8 +216,9 @@
     "max_delay": 52,
     "p95_delay": 46,
     "utilization": 0.6593406593406593,
+    "last_exit_time": 91,
     "steps": 91,
-    "timestamp": "2025-11-12T10:01:50.915754"
+    "timestamp": "2025-11-12T10:09:49.585777"
   },
   {
     "scenario_name": "scenario_E",
@@ -220,8 +233,9 @@
     "max_delay": 37,
     "p95_delay": 36,
     "utilization": 0.6593406593406593,
+    "last_exit_time": 91,
     "steps": 91,
-    "timestamp": "2025-11-12T10:01:50.921639"
+    "timestamp": "2025-11-12T10:09:49.591586"
   },
   {
     "scenario_name": "scenario_E",
@@ -236,8 +250,9 @@
     "max_delay": 40,
     "p95_delay": 37,
     "utilization": 0.6593406593406593,
+    "last_exit_time": 91,
     "steps": 91,
-    "timestamp": "2025-11-12T10:01:50.928906"
+    "timestamp": "2025-11-12T10:09:49.597511"
   },
   {
     "scenario_name": "scenario_F",
@@ -252,8 +267,9 @@
     "max_delay": 42,
     "p95_delay": 36,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:50.935925"
+    "timestamp": "2025-11-12T10:09:49.604470"
   },
   {
     "scenario_name": "scenario_F",
@@ -268,8 +284,9 @@
     "max_delay": 26,
     "p95_delay": 23,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:50.940242"
+    "timestamp": "2025-11-12T10:09:49.608701"
   },
   {
     "scenario_name": "scenario_F",
@@ -284,8 +301,9 @@
     "max_delay": 30,
     "p95_delay": 26,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:50.945126"
+    "timestamp": "2025-11-12T10:09:49.612980"
   },
   {
     "scenario_name": "scenario_G",
@@ -300,8 +318,9 @@
     "max_delay": 27,
     "p95_delay": 16,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.952242"
+    "timestamp": "2025-11-12T10:09:49.618516"
   },
   {
     "scenario_name": "scenario_G",
@@ -316,8 +335,9 @@
     "max_delay": 16,
     "p95_delay": 15,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.955671"
+    "timestamp": "2025-11-12T10:09:49.621853"
   },
   {
     "scenario_name": "scenario_G",
@@ -332,8 +352,9 @@
     "max_delay": 16,
     "p95_delay": 15,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:50.958935"
+    "timestamp": "2025-11-12T10:09:49.625109"
   },
   {
     "scenario_name": "scenario_H",
@@ -348,8 +369,9 @@
     "max_delay": 14,
     "p95_delay": 14,
     "utilization": 0.6521739130434783,
+    "last_exit_time": 46,
     "steps": 46,
-    "timestamp": "2025-11-12T10:01:50.965720"
+    "timestamp": "2025-11-12T10:09:49.629460"
   },
   {
     "scenario_name": "scenario_H",
@@ -364,8 +386,9 @@
     "max_delay": 6,
     "p95_delay": 4,
     "utilization": 0.6521739130434783,
+    "last_exit_time": 46,
     "steps": 46,
-    "timestamp": "2025-11-12T10:01:50.968444"
+    "timestamp": "2025-11-12T10:09:49.631393"
   },
   {
     "scenario_name": "scenario_H",
@@ -380,8 +403,9 @@
     "max_delay": 6,
     "p95_delay": 4,
     "utilization": 0.6521739130434783,
+    "last_exit_time": 46,
     "steps": 46,
-    "timestamp": "2025-11-12T10:01:50.971740"
+    "timestamp": "2025-11-12T10:09:49.633408"
   },
   {
     "scenario_name": "scenario_I",
@@ -396,8 +420,9 @@
     "max_delay": 48,
     "p95_delay": 42,
     "utilization": 0.6597938144329897,
+    "last_exit_time": 97,
     "steps": 97,
-    "timestamp": "2025-11-12T10:01:50.982276"
+    "timestamp": "2025-11-12T10:09:49.642305"
   },
   {
     "scenario_name": "scenario_I",
@@ -412,8 +437,9 @@
     "max_delay": 37,
     "p95_delay": 33,
     "utilization": 0.6597938144329897,
+    "last_exit_time": 97,
     "steps": 97,
-    "timestamp": "2025-11-12T10:01:50.989546"
+    "timestamp": "2025-11-12T10:09:49.648635"
   },
   {
     "scenario_name": "scenario_I",
@@ -428,8 +454,9 @@
     "max_delay": 37,
     "p95_delay": 35,
     "utilization": 0.6597938144329897,
+    "last_exit_time": 97,
     "steps": 97,
-    "timestamp": "2025-11-12T10:01:50.997273"
+    "timestamp": "2025-11-12T10:09:49.655179"
   },
   {
     "scenario_name": "scenario_J",
@@ -444,8 +471,9 @@
     "max_delay": 17,
     "p95_delay": 9,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:51.003912"
+    "timestamp": "2025-11-12T10:09:49.660640"
   },
   {
     "scenario_name": "scenario_J",
@@ -460,8 +488,9 @@
     "max_delay": 7,
     "p95_delay": 6,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:51.007614"
+    "timestamp": "2025-11-12T10:09:49.663585"
   },
   {
     "scenario_name": "scenario_J",
@@ -476,8 +505,9 @@
     "max_delay": 7,
     "p95_delay": 6,
     "utilization": 0.6557377049180327,
+    "last_exit_time": 61,
     "steps": 61,
-    "timestamp": "2025-11-12T10:01:51.010970"
+    "timestamp": "2025-11-12T10:09:49.666645"
   },
   {
     "scenario_name": "scenario_K",
@@ -492,8 +522,9 @@
     "max_delay": 32,
     "p95_delay": 28,
     "utilization": 0.6567164179104478,
+    "last_exit_time": 67,
     "steps": 67,
-    "timestamp": "2025-11-12T10:01:51.017227"
+    "timestamp": "2025-11-12T10:09:49.672536"
   },
   {
     "scenario_name": "scenario_K",
@@ -508,8 +539,9 @@
     "max_delay": 17,
     "p95_delay": 13,
     "utilization": 0.6567164179104478,
+    "last_exit_time": 67,
     "steps": 67,
-    "timestamp": "2025-11-12T10:01:51.020973"
+    "timestamp": "2025-11-12T10:09:49.676084"
   },
   {
     "scenario_name": "scenario_K",
@@ -524,8 +556,9 @@
     "max_delay": 20,
     "p95_delay": 17,
     "utilization": 0.6567164179104478,
+    "last_exit_time": 67,
     "steps": 67,
-    "timestamp": "2025-11-12T10:01:51.024714"
+    "timestamp": "2025-11-12T10:09:49.679736"
   },
   {
     "scenario_name": "scenario_L",
@@ -540,8 +573,9 @@
     "max_delay": 35,
     "p95_delay": 30,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:51.032381"
+    "timestamp": "2025-11-12T10:09:49.686383"
   },
   {
     "scenario_name": "scenario_L",
@@ -556,8 +590,9 @@
     "max_delay": 23,
     "p95_delay": 19,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:51.037239"
+    "timestamp": "2025-11-12T10:09:49.690659"
   },
   {
     "scenario_name": "scenario_L",
@@ -572,8 +607,9 @@
     "max_delay": 23,
     "p95_delay": 21,
     "utilization": 0.6578947368421053,
+    "last_exit_time": 76,
     "steps": 76,
-    "timestamp": "2025-11-12T10:01:51.041931"
+    "timestamp": "2025-11-12T10:09:49.694967"
   },
   {
     "scenario_name": "scenario_A",
@@ -588,8 +624,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:54.243594"
+    "timestamp": "2025-11-12T10:09:51.394452"
   },
   {
     "scenario_name": "scenario_A",
@@ -603,9 +640,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.3111111111111111,
+    "utilization": 0.8235294117647058,
+    "last_exit_time": 34,
     "steps": 90,
-    "timestamp": "2025-11-12T10:01:54.294342"
+    "timestamp": "2025-11-12T10:09:51.437487"
   },
   {
     "scenario_name": "scenario_A",
@@ -620,8 +658,9 @@
     "max_delay": 1,
     "p95_delay": 0,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:54.320518"
+    "timestamp": "2025-11-12T10:09:51.458390"
   },
   {
     "scenario_name": "scenario_A",
@@ -636,8 +675,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 39,
-    "timestamp": "2025-11-12T10:01:54.344819"
+    "timestamp": "2025-11-12T10:09:51.478339"
   },
   {
     "scenario_name": "scenario_A",
@@ -652,8 +692,9 @@
     "max_delay": 1,
     "p95_delay": 0,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:54.368181"
+    "timestamp": "2025-11-12T10:09:51.499261"
   },
   {
     "scenario_name": "scenario_A",
@@ -668,8 +709,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:54.388524"
+    "timestamp": "2025-11-12T10:09:51.522097"
   },
   {
     "scenario_name": "scenario_A",
@@ -683,9 +725,10 @@
     "avg_delay": 0.21428571428571427,
     "max_delay": 2,
     "p95_delay": 1,
-    "utilization": 0.3111111111111111,
+    "utilization": 0.7567567567567568,
+    "last_exit_time": 37,
     "steps": 90,
-    "timestamp": "2025-11-12T10:01:54.432733"
+    "timestamp": "2025-11-12T10:09:51.564203"
   },
   {
     "scenario_name": "scenario_A",
@@ -699,9 +742,10 @@
     "avg_delay": 0.14285714285714285,
     "max_delay": 1,
     "p95_delay": 1,
-    "utilization": 0.2916666666666667,
+    "utilization": 0.6666666666666666,
+    "last_exit_time": 42,
     "steps": 96,
-    "timestamp": "2025-11-12T10:01:54.479003"
+    "timestamp": "2025-11-12T10:09:51.608496"
   },
   {
     "scenario_name": "scenario_A",
@@ -716,8 +760,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.7894736842105263,
+    "last_exit_time": 38,
     "steps": 38,
-    "timestamp": "2025-11-12T10:01:54.498997"
+    "timestamp": "2025-11-12T10:09:51.627844"
   },
   {
     "scenario_name": "scenario_A",
@@ -732,8 +777,9 @@
     "max_delay": 3,
     "p95_delay": 3,
     "utilization": 0.6666666666666666,
+    "last_exit_time": 45,
     "steps": 45,
-    "timestamp": "2025-11-12T10:01:54.522517"
+    "timestamp": "2025-11-12T10:09:51.650133"
   },
   {
     "scenario_name": "scenario_A",
@@ -748,8 +794,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:54.542445"
+    "timestamp": "2025-11-12T10:09:51.669025"
   },
   {
     "scenario_name": "scenario_A",
@@ -763,9 +810,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.3111111111111111,
+    "utilization": 0.8,
+    "last_exit_time": 35,
     "steps": 90,
-    "timestamp": "2025-11-12T10:01:54.589862"
+    "timestamp": "2025-11-12T10:09:51.710909"
   },
   {
     "scenario_name": "scenario_A",
@@ -779,9 +827,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.2916666666666667,
+    "utilization": 0.7,
+    "last_exit_time": 40,
     "steps": 96,
-    "timestamp": "2025-11-12T10:01:54.635881"
+    "timestamp": "2025-11-12T10:09:51.755278"
   },
   {
     "scenario_name": "scenario_A",
@@ -796,8 +845,9 @@
     "max_delay": 2,
     "p95_delay": 1,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:54.658345"
+    "timestamp": "2025-11-12T10:09:51.775927"
   },
   {
     "scenario_name": "scenario_A",
@@ -812,8 +862,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:54.680640"
+    "timestamp": "2025-11-12T10:09:51.796549"
   },
   {
     "scenario_name": "scenario_A",
@@ -827,9 +878,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.03,
+    "utilization": 0.8333333333333334,
+    "last_exit_time": 36,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:55.138292"
+    "timestamp": "2025-11-12T10:09:52.230125"
   },
   {
     "scenario_name": "scenario_A",
@@ -843,9 +895,10 @@
     "avg_delay": 0.06666666666666667,
     "max_delay": 1,
     "p95_delay": 0,
-    "utilization": 0.03,
+    "utilization": 0.8108108108108109,
+    "last_exit_time": 37,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:55.591589"
+    "timestamp": "2025-11-12T10:09:52.662177"
   },
   {
     "scenario_name": "scenario_A",
@@ -859,9 +912,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.03,
+    "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:56.036498"
+    "timestamp": "2025-11-12T10:09:53.097810"
   },
   {
     "scenario_name": "scenario_A",
@@ -875,9 +929,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.03,
+    "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:56.484022"
+    "timestamp": "2025-11-12T10:09:53.529342"
   },
   {
     "scenario_name": "scenario_A",
@@ -891,9 +946,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.03,
+    "utilization": 0.75,
+    "last_exit_time": 40,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:56.932877"
+    "timestamp": "2025-11-12T10:09:53.965116"
   },
   {
     "scenario_name": "scenario_B",
@@ -908,8 +964,9 @@
     "max_delay": 7,
     "p95_delay": 5,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:56.955391"
+    "timestamp": "2025-11-12T10:09:53.984475"
   },
   {
     "scenario_name": "scenario_B",
@@ -924,8 +981,9 @@
     "max_delay": 9,
     "p95_delay": 6,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:56.980520"
+    "timestamp": "2025-11-12T10:09:54.002991"
   },
   {
     "scenario_name": "scenario_B",
@@ -940,8 +998,9 @@
     "max_delay": 10,
     "p95_delay": 5,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:57.004036"
+    "timestamp": "2025-11-12T10:09:54.024590"
   },
   {
     "scenario_name": "scenario_B",
@@ -956,8 +1015,9 @@
     "max_delay": 10,
     "p95_delay": 0,
     "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 39,
-    "timestamp": "2025-11-12T10:01:57.025439"
+    "timestamp": "2025-11-12T10:09:54.044698"
   },
   {
     "scenario_name": "scenario_B",
@@ -972,8 +1032,9 @@
     "max_delay": 2,
     "p95_delay": 1,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:57.048247"
+    "timestamp": "2025-11-12T10:09:54.065629"
   },
   {
     "scenario_name": "scenario_B",
@@ -988,8 +1049,9 @@
     "max_delay": 4,
     "p95_delay": 1,
     "utilization": 0.8823529411764706,
+    "last_exit_time": 34,
     "steps": 34,
-    "timestamp": "2025-11-12T10:01:57.068353"
+    "timestamp": "2025-11-12T10:09:54.083854"
   },
   {
     "scenario_name": "scenario_B",
@@ -1004,8 +1066,9 @@
     "max_delay": 6,
     "p95_delay": 4,
     "utilization": 0.9090909090909091,
+    "last_exit_time": 33,
     "steps": 33,
-    "timestamp": "2025-11-12T10:01:57.086364"
+    "timestamp": "2025-11-12T10:09:54.101382"
   },
   {
     "scenario_name": "scenario_B",
@@ -1020,8 +1083,9 @@
     "max_delay": 5,
     "p95_delay": 3,
     "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 39,
-    "timestamp": "2025-11-12T10:01:57.108016"
+    "timestamp": "2025-11-12T10:09:54.121310"
   },
   {
     "scenario_name": "scenario_B",
@@ -1036,8 +1100,9 @@
     "max_delay": 5,
     "p95_delay": 2,
     "utilization": 0.8108108108108109,
+    "last_exit_time": 37,
     "steps": 37,
-    "timestamp": "2025-11-12T10:01:57.127905"
+    "timestamp": "2025-11-12T10:09:54.140405"
   },
   {
     "scenario_name": "scenario_B",
@@ -1052,8 +1117,9 @@
     "max_delay": 5,
     "p95_delay": 3,
     "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 39,
-    "timestamp": "2025-11-12T10:01:57.148512"
+    "timestamp": "2025-11-12T10:09:54.160236"
   },
   {
     "scenario_name": "scenario_B",
@@ -1068,8 +1134,9 @@
     "max_delay": 2,
     "p95_delay": 1,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:57.167534"
+    "timestamp": "2025-11-12T10:09:54.178825"
   },
   {
     "scenario_name": "scenario_B",
@@ -1084,8 +1151,9 @@
     "max_delay": 5,
     "p95_delay": 4,
     "utilization": 0.8823529411764706,
+    "last_exit_time": 34,
     "steps": 34,
-    "timestamp": "2025-11-12T10:01:57.185931"
+    "timestamp": "2025-11-12T10:09:54.196672"
   },
   {
     "scenario_name": "scenario_B",
@@ -1099,9 +1167,10 @@
     "avg_delay": 0.6428571428571429,
     "max_delay": 4,
     "p95_delay": 2,
-    "utilization": 0.25,
+    "utilization": 0.7,
+    "last_exit_time": 40,
     "steps": 112,
-    "timestamp": "2025-11-12T10:01:57.242820"
+    "timestamp": "2025-11-12T10:09:54.247513"
   },
   {
     "scenario_name": "scenario_B",
@@ -1116,8 +1185,9 @@
     "max_delay": 4,
     "p95_delay": 3,
     "utilization": 0.7894736842105263,
+    "last_exit_time": 38,
     "steps": 38,
-    "timestamp": "2025-11-12T10:01:57.262487"
+    "timestamp": "2025-11-12T10:09:54.267284"
   },
   {
     "scenario_name": "scenario_B",
@@ -1132,8 +1202,9 @@
     "max_delay": 0,
     "p95_delay": 0,
     "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 41,
-    "timestamp": "2025-11-12T10:01:57.283737"
+    "timestamp": "2025-11-12T10:09:54.287926"
   },
   {
     "scenario_name": "scenario_B",
@@ -1147,9 +1218,10 @@
     "avg_delay": 1.4,
     "max_delay": 6,
     "p95_delay": 6,
-    "utilization": 0.03,
+    "utilization": 0.8333333333333334,
+    "last_exit_time": 36,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:57.725809"
+    "timestamp": "2025-11-12T10:09:54.712077"
   },
   {
     "scenario_name": "scenario_B",
@@ -1163,9 +1235,10 @@
     "avg_delay": 3.0,
     "max_delay": 11,
     "p95_delay": 9,
-    "utilization": 0.03,
+    "utilization": 0.8108108108108109,
+    "last_exit_time": 37,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:58.174591"
+    "timestamp": "2025-11-12T10:09:55.134801"
   },
   {
     "scenario_name": "scenario_B",
@@ -1179,9 +1252,10 @@
     "avg_delay": 1.1333333333333333,
     "max_delay": 7,
     "p95_delay": 5,
-    "utilization": 0.03,
+    "utilization": 0.7317073170731707,
+    "last_exit_time": 41,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:58.615871"
+    "timestamp": "2025-11-12T10:09:55.555792"
   },
   {
     "scenario_name": "scenario_B",
@@ -1195,9 +1269,10 @@
     "avg_delay": 0.5333333333333333,
     "max_delay": 4,
     "p95_delay": 4,
-    "utilization": 0.03,
+    "utilization": 0.7692307692307693,
+    "last_exit_time": 39,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:59.057111"
+    "timestamp": "2025-11-12T10:09:55.979101"
   },
   {
     "scenario_name": "scenario_B",
@@ -1211,9 +1286,10 @@
     "avg_delay": 1.2,
     "max_delay": 8,
     "p95_delay": 4,
-    "utilization": 0.03,
+    "utilization": 0.75,
+    "last_exit_time": 40,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:01:59.489331"
+    "timestamp": "2025-11-12T10:09:56.402712"
   },
   {
     "scenario_name": "scenario_H",
@@ -1227,9 +1303,10 @@
     "avg_delay": 0.7857142857142857,
     "max_delay": 6,
     "p95_delay": 4,
-    "utilization": 0.2413793103448276,
+    "utilization": 0.9032258064516129,
+    "last_exit_time": 31,
     "steps": 116,
-    "timestamp": "2025-11-12T10:01:59.547062"
+    "timestamp": "2025-11-12T10:09:56.455715"
   },
   {
     "scenario_name": "scenario_H",
@@ -1244,8 +1321,9 @@
     "max_delay": 17,
     "p95_delay": 5,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:59.572154"
+    "timestamp": "2025-11-12T10:09:56.474098"
   },
   {
     "scenario_name": "scenario_H",
@@ -1259,9 +1337,10 @@
     "avg_delay": 2.0,
     "max_delay": 21,
     "p95_delay": 3,
-    "utilization": 0.25925925925925924,
+    "utilization": 0.9032258064516129,
+    "last_exit_time": 31,
     "steps": 108,
-    "timestamp": "2025-11-12T10:01:59.622092"
+    "timestamp": "2025-11-12T10:09:56.523074"
   },
   {
     "scenario_name": "scenario_H",
@@ -1275,9 +1354,10 @@
     "avg_delay": 1.2142857142857142,
     "max_delay": 7,
     "p95_delay": 3,
-    "utilization": 0.2616822429906542,
+    "utilization": 0.9333333333333333,
+    "last_exit_time": 30,
     "steps": 107,
-    "timestamp": "2025-11-12T10:01:59.673823"
+    "timestamp": "2025-11-12T10:09:56.571366"
   },
   {
     "scenario_name": "scenario_H",
@@ -1291,9 +1371,10 @@
     "avg_delay": 0.0,
     "max_delay": 0,
     "p95_delay": 0,
-    "utilization": 0.08839779005524862,
+    "utilization": 0.8,
+    "last_exit_time": 20,
     "steps": 181,
-    "timestamp": "2025-11-12T10:01:59.756527"
+    "timestamp": "2025-11-12T10:09:56.651295"
   },
   {
     "scenario_name": "scenario_H",
@@ -1308,8 +1389,9 @@
     "max_delay": 10,
     "p95_delay": 6,
     "utilization": 0.9090909090909091,
+    "last_exit_time": 33,
     "steps": 33,
-    "timestamp": "2025-11-12T10:01:59.775162"
+    "timestamp": "2025-11-12T10:09:56.669043"
   },
   {
     "scenario_name": "scenario_H",
@@ -1324,8 +1406,9 @@
     "max_delay": 8,
     "p95_delay": 5,
     "utilization": 0.8823529411764706,
+    "last_exit_time": 34,
     "steps": 34,
-    "timestamp": "2025-11-12T10:01:59.795086"
+    "timestamp": "2025-11-12T10:09:56.686760"
   },
   {
     "scenario_name": "scenario_H",
@@ -1340,8 +1423,9 @@
     "max_delay": 10,
     "p95_delay": 8,
     "utilization": 0.9375,
+    "last_exit_time": 32,
     "steps": 32,
-    "timestamp": "2025-11-12T10:01:59.813102"
+    "timestamp": "2025-11-12T10:09:56.703584"
   },
   {
     "scenario_name": "scenario_H",
@@ -1356,8 +1440,9 @@
     "max_delay": 13,
     "p95_delay": 9,
     "utilization": 0.9375,
+    "last_exit_time": 32,
     "steps": 32,
-    "timestamp": "2025-11-12T10:01:59.831381"
+    "timestamp": "2025-11-12T10:09:56.720495"
   },
   {
     "scenario_name": "scenario_H",
@@ -1372,8 +1457,9 @@
     "max_delay": 12,
     "p95_delay": 8,
     "utilization": 0.9375,
+    "last_exit_time": 32,
     "steps": 32,
-    "timestamp": "2025-11-12T10:01:59.848919"
+    "timestamp": "2025-11-12T10:09:56.737336"
   },
   {
     "scenario_name": "scenario_H",
@@ -1388,8 +1474,9 @@
     "max_delay": 12,
     "p95_delay": 10,
     "utilization": 0.8571428571428571,
+    "last_exit_time": 35,
     "steps": 35,
-    "timestamp": "2025-11-12T10:01:59.868569"
+    "timestamp": "2025-11-12T10:09:56.755821"
   },
   {
     "scenario_name": "scenario_H",
@@ -1404,8 +1491,9 @@
     "max_delay": 9,
     "p95_delay": 8,
     "utilization": 0.8333333333333334,
+    "last_exit_time": 36,
     "steps": 36,
-    "timestamp": "2025-11-12T10:01:59.887979"
+    "timestamp": "2025-11-12T10:09:56.774342"
   },
   {
     "scenario_name": "scenario_H",
@@ -1419,9 +1507,10 @@
     "avg_delay": 9.083333333333334,
     "max_delay": 31,
     "p95_delay": 23,
-    "utilization": 0.20869565217391303,
+    "utilization": 0.42105263157894735,
+    "last_exit_time": 57,
     "steps": 115,
-    "timestamp": "2025-11-12T10:01:59.941659"
+    "timestamp": "2025-11-12T10:09:56.826618"
   },
   {
     "scenario_name": "scenario_H",
@@ -1436,8 +1525,9 @@
     "max_delay": 62,
     "p95_delay": 59,
     "utilization": 0.37037037037037035,
+    "last_exit_time": 81,
     "steps": 81,
-    "timestamp": "2025-11-12T10:01:59.981035"
+    "timestamp": "2025-11-12T10:09:56.863819"
   },
   {
     "scenario_name": "scenario_H",
@@ -1451,9 +1541,10 @@
     "avg_delay": 1.9285714285714286,
     "max_delay": 9,
     "p95_delay": 6,
-    "utilization": 0.25225225225225223,
+    "utilization": 0.875,
+    "last_exit_time": 32,
     "steps": 111,
-    "timestamp": "2025-11-12T10:02:00.034639"
+    "timestamp": "2025-11-12T10:09:56.913932"
   },
   {
     "scenario_name": "scenario_H",
@@ -1467,9 +1558,10 @@
     "avg_delay": 1.3333333333333333,
     "max_delay": 8,
     "p95_delay": 6,
-    "utilization": 0.03,
+    "utilization": 0.9090909090909091,
+    "last_exit_time": 33,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:02:00.485406"
+    "timestamp": "2025-11-12T10:09:57.341898"
   },
   {
     "scenario_name": "scenario_H",
@@ -1483,9 +1575,10 @@
     "avg_delay": 1.0714285714285714,
     "max_delay": 5,
     "p95_delay": 3,
-    "utilization": 0.1590909090909091,
+    "utilization": 0.875,
+    "last_exit_time": 32,
     "steps": 176,
-    "timestamp": "2025-11-12T10:02:00.583931"
+    "timestamp": "2025-11-12T10:09:57.419685"
   },
   {
     "scenario_name": "scenario_H",
@@ -1499,9 +1592,10 @@
     "avg_delay": 1.6666666666666667,
     "max_delay": 14,
     "p95_delay": 8,
-    "utilization": 0.03,
+    "utilization": 0.9375,
+    "last_exit_time": 32,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:02:01.090936"
+    "timestamp": "2025-11-12T10:09:57.840491"
   },
   {
     "scenario_name": "scenario_H",
@@ -1515,9 +1609,10 @@
     "avg_delay": 2.230769230769231,
     "max_delay": 20,
     "p95_delay": 6,
-    "utilization": 0.19696969696969696,
+    "utilization": 0.896551724137931,
+    "last_exit_time": 29,
     "steps": 132,
-    "timestamp": "2025-11-12T10:02:01.154414"
+    "timestamp": "2025-11-12T10:09:57.899538"
   },
   {
     "scenario_name": "scenario_H",
@@ -1531,8 +1626,9 @@
     "avg_delay": 1.7333333333333334,
     "max_delay": 10,
     "p95_delay": 8,
-    "utilization": 0.03,
+    "utilization": 0.9375,
+    "last_exit_time": 32,
     "steps": 1000,
-    "timestamp": "2025-11-12T10:02:01.649430"
+    "timestamp": "2025-11-12T10:09:58.320762"
   }
 ]
