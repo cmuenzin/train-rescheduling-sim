@@ -37,6 +37,7 @@ htmlcov/
 *.swo
 *~
 .github/copilot-instructions.md
+temporary/
 
 # OS
 .DS_Store

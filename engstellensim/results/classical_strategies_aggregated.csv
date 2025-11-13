@@ -1,0 +1,4 @@
+Strategy,Ø-Delay [dt],p95-Delay [dt],max-Delay [dt],Utilization [%],Completion [%]
+FCFS,9.84,25.67,32.00,65.7,100.0
+EDD,8.17,18.78,21.00,65.7,100.0
+MIP,8.79,20.11,22.11,65.7,100.0
