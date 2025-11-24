@@ -2,7 +2,7 @@
 
 Stabiles Python-Environment zur Simulation und zum Vergleich von Engstellen-Dispatching-Strategien im Schienenverkehr.
 
-**Status**: ✅ Thesis-ready | **Python**: ≥3.10 | **Last Updated**: Nov 8, 2025
+**Status**: ✅ Thesis-ready | **Python**: ≥3.10 | **Last Updated**: Nov 15, 2025
 
 ## Überblick
 
@@ -30,7 +30,7 @@ Vergleich von **4 Dispatching-Strategien** auf **4 Szenarien** mit realistischen
 | **C** | Poisson | Uniform | 20 |
 | **D** | Poisson | Mixed | 20 |
 
-→ See **RESULTS.md** for detailed experimental findings
+→ See **docs/THESIS_READY/** for thesis-ready documentation and results
 
 ## Schnellstart
 
@@ -270,10 +270,17 @@ Minimal, production-ready:
 - `stable-baselines3` - PPO algorithm (optional für RL)
 - `pytest` - testing
 
-## Thesis Outptus
+## Thesis Integration
 
-Relevant sections:
-- **Methods**: See `engstellensim/env/core_env.py` and strategy implementations
-- **Experiments**: See `engstellensim/scripts/run_scenarios_abcd.py`
-- **Results**: See `RESULTS.md`
+**For thesis-ready documentation, see `docs/THESIS_READY/`:**
+
+- **METHODOLOGY.md** - Complete methods chapter (architecture, algorithms, evaluation design)
+- **EVALUATION_OUTPUT_PLAN.md** - Copy-paste ready results tables and charts
+- **RESULTS_FINAL.md** - Phase 7 final results with analysis and interpretation
+- **ARCHITECTURE_VERIFICATION.md** - Detailed architecture verification
+
+**Quick access:**
+- Methods chapter: `docs/THESIS_READY/METHODOLOGY.md`
+- Results tables: `docs/THESIS_READY/EVALUATION_OUTPUT_PLAN.md`
+- Code reference: `engstellensim/` package structure documented in `ABOUT.md` files
 
