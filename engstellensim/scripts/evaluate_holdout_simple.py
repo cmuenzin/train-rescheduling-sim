@@ -1,4 +1,15 @@
 """
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Implementiere eine einfache Hold-Out-Evaluation für Greedy (FCFS/EDD) über
+mehrere Seeds und gib eine kurze Statistik-Zusammenfassung aus."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Seed-Handling, KPI-Berechnung und Zusammenfassung geprüft
+─────────────────────────────────────────────────────────────────────────────
+
 Phase 5.3: Hold-Out Evaluation - SIMPLE VERSION
 
 Compares greedy strategies (FCFS, EDD) on hold-out seeds.

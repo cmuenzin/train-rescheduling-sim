@@ -1,4 +1,15 @@
 """
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Schreibe eine zentrale Szenario-Fabrik für A–H mit einheitlicher API
+get_scenario(name, seed) und list_scenarios()."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Szenarionamen, Rückgabewerte und Fehlerfälle geprüft
+─────────────────────────────────────────────────────────────────────────────
+
 Scenario utilities: Central factory for creating scenarios by name.
 
 Provides unified interface for all scenario types (A-H).

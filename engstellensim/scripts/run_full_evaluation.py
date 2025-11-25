@@ -1,4 +1,18 @@
-"""Comprehensive evaluation of all scenarios with all dispatchers."""
+"""
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Erzeuge eine umfassende Evaluation über alle verfügbaren Szenarien und
+Dispatcher (Greedy, Constraint, Adaptive), mit konsistenter KPI-Erfassung
+und robuster Laufsteuerung."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Szenario-Lader, Abbruchkriterien und KPI-Erfassung validiert
+─────────────────────────────────────────────────────────────────────────────
+
+Comprehensive evaluation of all scenarios with all dispatchers.
+"""
 
 import sys
 from pathlib import Path

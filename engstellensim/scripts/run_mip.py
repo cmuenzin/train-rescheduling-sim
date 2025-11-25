@@ -1,4 +1,16 @@
 """
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Vergleiche FCFS, EDD und MIP (Receding Horizon) für Szenario A–D,
+drucke KPIs und eine kompakte Vergleichstabelle. CLI: optionaler
+Szenario-Parameter (Standard A)."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Szenario-Ladung, MIP-Aufruf und KPI-Ausgabe geprüft
+─────────────────────────────────────────────────────────────────────────────
+
 Run MIP dispatcher comparison against greedy strategies.
 
 Compares: FCFS vs EDD vs MIP (Receding Horizon k=10)

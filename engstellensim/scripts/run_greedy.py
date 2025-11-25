@@ -1,5 +1,17 @@
 """
-Example script: run greedy dispatchers on a scenario and print KPIs.
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Erstelle ein Skript, das Greedy-Dispatcher (FCFS, EDD) für Szenario A–D
+ausführt und die wichtigsten KPIs übersichtlich ausgibt. CLI: optionaler
+Szenario-Parameter (Standard A)."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Argument-Parsing, KPI-Ausgabe und Vergleich validiert
+─────────────────────────────────────────────────────────────────────────────
+
+Beispiel: Greedy-Dispatcher auf Szenario ausführen und KPIs ausgeben.
 
 Usage:
     python run_greedy.py           # Default: Scenario A

@@ -1,4 +1,15 @@
 """
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
+
+Verwendeter Prompt (Oktober 2025):
+"Schreibe ein PPO-Trainingsskript (Stable-Baselines3) für BottleneckEnv,
+inklusive Basiskonfiguration, Speichern des Modells und kurzer Auswertung."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: SB3-Imports, Hyperparameter und Speicherroutine geprüft
+─────────────────────────────────────────────────────────────────────────────
+
 RL Training script for bottleneck dispatching using PPO.
 
 Trains a Stable-Baselines3 PPO agent on the BottleneckEnv.
