@@ -47,3 +47,6 @@ temporary/
 # Project-specific
 .azure/
 *.log
+logs/
+archive/
+temporary/

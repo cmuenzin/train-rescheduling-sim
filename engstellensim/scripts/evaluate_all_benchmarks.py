@@ -9,6 +9,18 @@ Produces:
 - Summary statistics
 - Multi-seed robustness analysis
 - Thesis-ready output
+
+AI-GENERATED CODE
+-----------------
+Prompt: "Create a unified benchmark script that evaluates FCFS, EDD, MIP on 
+all 12 scenarios (seed=42) and 4 RL strategies on scenarios A,B,H with 5 seeds 
+[42,123,456,789,999]. Collect KPIs (avg_delay, p95, max, completion_rate, 
+utilization) and output to CSV with statistical summaries."
+
+Model: Claude 3.5 Sonnet
+Generated: November 2024
+Review: Verified correct scenario loading, seed handling, KPI aggregation
+Testing: Produces 96 evaluations matching thesis requirements
 """
 
 import sys

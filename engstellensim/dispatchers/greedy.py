@@ -4,7 +4,21 @@ Greedy dispatching strategies for bottleneck scheduling.
 Provides simple, deterministic heuristics:
 - FCFS (First-Come-First-Served): dispatch trains in order of arrival
 - EDD (Earliest Due Date): dispatch trains by their scheduled_slot
-"""
+
+AI-GENERATED CODE
+-----------------
+Prompt: "Implement two greedy dispatching strategies for bottleneck scheduling:
+1. FCFS: Select train with earliest release_time
+2. EDD: Select train with earliest scheduled_slot (Jackson's Rule)
+
+Both should iterate through waiting trains, select one based on the strategy,
+and return the train_id. Include a run_episode() method that executes a full
+simulation and returns KPIs."
+
+Model: Claude 3.5 Sonnet
+Generated: November 2024
+Review: Verified correct implementation of FCFS and EDD according to scheduling theory
+Testing: Validated through benchmark evaluations (36 scenarios)
 
 from typing import Optional
 from engstellensim.env.core_env import BottleneckEnv

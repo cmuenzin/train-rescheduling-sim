@@ -1,8 +1,12 @@
-# Engstellen-Dispatching Environment
+# DispatchEnv – Railway Bottleneck Dispatching Simulation
 
-Stabiles Python-Environment zur Simulation und zum Vergleich von Engstellen-Dispatching-Strategien im Schienenverkehr.
+> **Bachelor Thesis Submission Version**  
+> Vergleich von Dispatching-Strategien für Engstellen im Schienenverkehr
 
-**Status**: ✅ Thesis-ready | **Python**: ≥3.10 | **Last Updated**: Nov 15, 2025
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Status**: ✅ Thesis Submission Ready | **Python**: ≥3.10 | **Version**: 1.0.0
 
 ## Überblick
 
