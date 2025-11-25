@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2025 Christian Münzinger
+2025 Caspar Münzinger
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,9 +24,9 @@ SOFTWARE.
 
 ## Academic Use
 
-This software was developed as part of a bachelor thesis at Rheinische 
-Fachhochschule Köln. If you use this software in academic work, please cite:
+This software was developed as part of a bachelor thesis at Rheinische Hochschule Köln. 
+If you use this software in academic work, please cite:
 
-Münzinger, C. (2025). Vergleich von Dispatching-Strategien für Engstellen 
-im Schienenverkehr: Klassische Heuristiken vs. Reinforcement Learning. 
+Münzinger, C. (2025). Kapazitätsmanagement im regionalen Schienenverkehr: 
+Ein modellbasierter Optimierungsansatz 
 Bachelor Thesis, Rheinische Fachhochschule Köln.

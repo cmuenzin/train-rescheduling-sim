@@ -5,6 +5,7 @@ __pycache__/
 *.so
 .Python
 env/
+!engstellensim/env/
 venv/
 ENV/
 build/

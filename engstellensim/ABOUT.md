@@ -20,20 +20,6 @@ engstellensim/
 └── __init__.py       → Package marker
 ```
 
-## ELI5 Explanation
-
-Imagine a train station with a single-track bottleneck (bridge). 15-20 trains want to cross. Each has:
-- A scheduled time (deadline)
-- A current position (waiting or not yet arrived)
-
-The **dispatcher** (an algorithm) decides **which train goes next**. We compare 4 strategies:
-- **FCFS**: "First in line goes first" (fairness)
-- **EDD**: "Train with earliest deadline goes first" (urgency)
-- **MIP**: "Optimal decision using math" (optimization)
-- **RL**: "Trained AI agent" (machine learning)
-
-We test each on different scenarios and measure **how late trains arrive**.
-
 ## Key Files
 
 ### Environment
