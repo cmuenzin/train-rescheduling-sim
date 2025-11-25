@@ -18,7 +18,7 @@ Modelliert ein realistisches Engstellen-Szenario mit:
 
 ## Forschungsbeitrag
 
-Vergleich von **4 Dispatching-Strategien** über **12 Szenarien (A–L)** mit realistischen Variationen:
+Vergleich von **Dispatching-Strategien** über **12 Szenarien (A–L)** mit realistischen Variationen:
 
 | Strategy | Type | Implementation |
 |----------|------|-----------------|
@@ -228,15 +228,6 @@ MIP:  2.53 (converges to EDD)
 
 **Key Finding**: Deadline urgency (tight vs loose) drives strategy performance more than arrival patterns.
 
-## Design-Prinzipien
-
-- ✅ **Schlank**: Pure Python, keine SUMO/Flatland
-- ✅ **Fair**: Alle Strategien auf identischem Environment
-- ✅ **Deterministisch**: Reproducible with seed control
-- ✅ **Testbar**: Pytest Suite (Env + Loader + Dispatcher)
-- ✅ **Dokumentiert**: Comprehensive docstrings
-- ✅ **Produktiv-reif**: Error handling, fallbacks, logging
-
 ## Testing
 
 ```bash
@@ -249,8 +240,6 @@ pytest engstellensim/tests/test_env_basic.py::TestTrainStatusTransitions -v
 # With coverage
 pytest --cov=engstellensim engstellensim/tests/
 ```
-
-**Status**: ✅ Tests lokal bestanden
 
 ## Reproduzierbarkeit
 
