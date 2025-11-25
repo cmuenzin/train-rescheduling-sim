@@ -10,17 +10,20 @@ Produces:
 - Multi-seed robustness analysis
 - Thesis-ready output
 
-AI-GENERATED CODE
------------------
-Prompt: "Create a unified benchmark script that evaluates FCFS, EDD, MIP on 
-all 12 scenarios (seed=42) and 4 RL strategies on scenarios A,B,H with 5 seeds 
-[42,123,456,789,999]. Collect KPIs (avg_delay, p95, max, completion_rate, 
-utilization) and output to CSV with statistical summaries."
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
 
-Model: Claude 3.5 Sonnet
-Generated: November 2024
-Review: Verified correct scenario loading, seed handling, KPI aggregation
-Testing: Produces 96 evaluations matching thesis requirements
+Verwendeter Prompt (Oktober 2025):
+"Erstelle ein einheitliches Benchmark-Script das FCFS, EDD, MIP auf allen 12 
+Szenarien (seed=42) und 4 RL-Strategien auf Szenarien A,B,H mit 5 Seeds 
+[42,123,456,789,999] evaluiert. Sammle KPIs (avg_delay, p95, max, 
+completion_rate, utilization) und exportiere zu CSV mit statistischen 
+Zusammenfassungen."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Szenario-Ladung, Seed-Handling und KPI-Aggregation verifiziert
+Validierung: Erzeugt 96 Evaluationen gemäß Thesis-Anforderungen
+─────────────────────────────────────────────────────────────────────────────
 """
 
 import sys

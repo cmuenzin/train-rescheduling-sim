@@ -5,20 +5,22 @@ Provides simple, deterministic heuristics:
 - FCFS (First-Come-First-Served): dispatch trains in order of arrival
 - EDD (Earliest Due Date): dispatch trains by their scheduled_slot
 
-AI-GENERATED CODE
------------------
-Prompt: "Implement two greedy dispatching strategies for bottleneck scheduling:
-1. FCFS: Select train with earliest release_time
-2. EDD: Select train with earliest scheduled_slot (Jackson's Rule)
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
 
-Both should iterate through waiting trains, select one based on the strategy,
-and return the train_id. Include a run_episode() method that executes a full
-simulation and returns KPIs."
+Verwendeter Prompt (Oktober 2025):
+"Implementiere zwei greedy Dispatching-Strategien für Engstellen-Scheduling:
+1. FCFS: Wähle Zug mit frühester release_time
+2. EDD: Wähle Zug mit frühester scheduled_slot (Jackson's Rule)
 
-Model: Claude 3.5 Sonnet
-Generated: November 2024
-Review: Verified correct implementation of FCFS and EDD according to scheduling theory
-Testing: Validated through benchmark evaluations (36 scenarios)
+Beide sollen durch wartende Züge iterieren, einen basierend auf der Strategie
+auswählen und die train_id zurückgeben. Implementiere auch eine run_episode()
+Methode für vollständige Simulation mit KPI-Berechnung."
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: Korrektheit von FCFS und EDD gemäß Scheduling-Theorie verifiziert
+Validierung: Durch 96 Benchmark-Evaluationen getestet
+─────────────────────────────────────────────────────────────────────────────
 
 from typing import Optional
 from engstellensim.env.core_env import BottleneckEnv

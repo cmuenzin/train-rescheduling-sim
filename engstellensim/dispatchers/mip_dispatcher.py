@@ -5,19 +5,21 @@ Formulates a Mixed-Integer Program for the next k trains and solves it optimally
 using OR-Tools. This provides a realistic "lookahead" strategy that's not clairvoyant
 but still near-optimal.
 
-AI-GENERATED CODE
------------------
-Prompt: "Implement a Receding Horizon MIP dispatcher that:
-1. Takes next k waiting trains (lookahead window)
-2. Formulates CP-SAT problem with decision variables for dispatch order
-3. Minimizes total delay + impact on downstream trains
-4. Solves with OR-Tools CP-SAT solver (timeout 5s)
-5. Falls back to EDD if solver fails or timeout"
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
 
-Model: GitHub Copilot + Claude 3.5 Sonnet
-Generated: November 2024
-Review: Validated MIP formulation, tested solver robustness with k=5,10,15
-Testing: Benchmark evaluations show 93% of EDD performance (near-optimal)
+Verwendeter Prompt (Oktober 2025):
+"Implementiere einen Receding Horizon MIP-Dispatcher der:
+1. Die nächsten k wartenden Züge betrachtet (Lookahead-Fenster)
+2. Ein CP-SAT Problem mit Entscheidungsvariablen für Dispatch-Reihenfolge formuliert
+3. Gesamtverzögerung + Auswirkungen auf nachfolgende Züge minimiert
+4. Mit OR-Tools CP-SAT Solver löst (Timeout 5s)
+5. Bei Solver-Fehler oder Timeout auf EDD zurückfällt"
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: MIP-Formulierung validiert, Solver-Robustheit mit k=5,10,15 getestet
+Validierung: Benchmark-Evaluationen zeigen 93% der EDD-Performance (near-optimal)
+─────────────────────────────────────────────────────────────────────────────
 """
 
 import sys

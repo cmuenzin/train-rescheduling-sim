@@ -34,8 +34,6 @@ Vergleich von **4 Dispatching-Strategien** auf **4 Szenarien** mit realistischen
 | **C** | Poisson | Uniform | 20 |
 | **D** | Poisson | Mixed | 20 |
 
-→ See **docs/THESIS_READY/** for thesis-ready documentation and results
-
 ## Schnellstart
 
 ### Installation
@@ -225,8 +223,6 @@ MIP:  2.53 (converges to EDD)
 
 **Key Finding**: Deadline urgency (tight vs loose) drives strategy performance more than arrival patterns.
 
-→ See **RESULTS.md** for complete results across all scenarios
-
 ## Design-Prinzipien
 
 - ✅ **Schlank**: Pure Python, keine SUMO/Flatland
@@ -274,17 +270,12 @@ Minimal, production-ready:
 - `stable-baselines3` - PPO algorithm (optional für RL)
 - `pytest` - testing
 
-## Thesis Integration
+## Code-Dokumentation
 
-**For thesis-ready documentation, see `docs/THESIS_READY/`:**
+Jeder Ordner in `engstellensim/` enthält ein `ABOUT.md` mit detaillierter Beschreibung der Komponenten.
 
-- **METHODOLOGY.md** - Complete methods chapter (architecture, algorithms, evaluation design)
-- **EVALUATION_OUTPUT_PLAN.md** - Copy-paste ready results tables and charts
-- **RESULTS_FINAL.md** - Phase 7 final results with analysis and interpretation
-- **ARCHITECTURE_VERIFICATION.md** - Detailed architecture verification
+## AI-Transparenz
 
-**Quick access:**
-- Methods chapter: `docs/THESIS_READY/METHODOLOGY.md`
-- Results tables: `docs/THESIS_READY/EVALUATION_OUTPUT_PLAN.md`
-- Code reference: `engstellensim/` package structure documented in `ABOUT.md` files
+Wichtige Teile dieses Projekts wurden mit Unterstützung von Claude Sonnet 4.5 entwickelt. 
+Details siehe `docs/AI_DOCUMENTATION.md`.
 

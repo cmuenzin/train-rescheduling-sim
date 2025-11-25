@@ -1,4 +1,0 @@
-strategy,seed,avg_delay,p95_delay,max_delay,completion_rate,utilization,last_exit_time
-FCFS,42,5.8,15.0,20.0,1.0,0.489,61.4
-EDD,42,2.9,10.0,14.0,1.0,0.701,42.8
-MIP,42,3.1,10.0,14.0,1.0,0.701,42.8

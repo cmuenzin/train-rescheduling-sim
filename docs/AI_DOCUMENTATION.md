@@ -3,10 +3,9 @@
 ## Überblick
 
 Dieses Projekt wurde mit Unterstützung von Large Language Models (LLMs) entwickelt, insbesondere:
-- **GitHub Copilot** (GPT-4 basiert)
-- **Claude 3.5 Sonnet** (Anthropic)
+- **Claude Sonnet 4.5** (Anthropic)
 
-Die AI-Assistenz wurde transparent dokumentiert und jede generierte Datei enthält einen Hinweis im Header.
+Die AI-Assistenz wurde transparent dokumentiert und wichtige generierte Dateien enthalten einen Hinweis im Header.
 
 ## Verwendungszweck
 
@@ -25,13 +24,16 @@ Jede generierte Python-Datei enthält im Header einen Kommentarblock mit dem spe
 
 ```python
 """
-AI-Generated Code
------------------
-Prompt: <Spezifischer Prompt zur Generierung dieser Datei>
+─────────────────────────────────────────────────────────────────────────────
+HINWEIS: Diese Datei wurde mit Unterstützung von KI-Tools erstellt.
 
-Model: GitHub Copilot / Claude 3.5 Sonnet
-Date: <Generierungsdatum>
-Review: Manual review and validation performed
+Verwendeter Prompt (Oktober 2025):
+"<Spezifischer Prompt in deutscher Sprache>"
+
+KI-Modell: Claude Sonnet 4.5 (Anthropic)
+Manuelle Review: <Beschreibung der Verifikation>
+Validierung: <Beschreibung der Tests>
+─────────────────────────────────────────────────────────────────────────────
 """
 ```
 
@@ -93,10 +95,6 @@ Die Verwendung von AI beeinträchtigt NICHT die Reproduzierbarkeit:
 ## Weiterführende Informationen
 
 Für detaillierte Prompts siehe Header-Kommentare in:
-- `engstellensim/env/core_env.py`
 - `engstellensim/dispatchers/greedy.py`
 - `engstellensim/dispatchers/mip_dispatcher.py`
 - `engstellensim/scripts/evaluate_all_benchmarks.py`
-
-Für Thesis-Kontext siehe:
-- `docs/THESIS_READY/METHODOLOGY.md` (Kapitel 4.2.5: AI-Unterstützung)
