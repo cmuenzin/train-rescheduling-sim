@@ -6,19 +6,19 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Status**: ✅ Thesis Submission Ready | **Python**: ≥3.10 | **Version**: 1.0.0
+**Python**: ≥3.10 | **Version**: 2.1.7
 
 ## Überblick
 
 Modelliert ein realistisches Engstellen-Szenario mit:
 - **Engstelle** (Bottleneck) mit Kapazität 1 und konfigurierbarer Durchlaufzeit
 - **Mehreren Zügen** mit Release-Zeit (Ankunft) und Sollzeit (Deadline)
-- **Diskreter Zeitsimulation** (Zeitschritte = 1 Minute)
+- **Diskreter Zeitsimulation** (Zeitschritte)
 - **Zentraler Leitstelle** die in jedem Schritt entscheidet, welcher Zug die Engstelle passiert
 
 ## Forschungsbeitrag
 
-Vergleich von **4 Dispatching-Strategien** auf **4 Szenarien** mit realistischen Variationen:
+Vergleich von **4 Dispatching-Strategien** über **12 Szenarien (A–L)** mit realistischen Variationen:
 
 | Strategy | Type | Implementation |
 |----------|------|-----------------|
@@ -27,12 +27,7 @@ Vergleich von **4 Dispatching-Strategien** auf **4 Szenarien** mit realistischen
 | **MIP** | Optimization | OR-Tools CP-SAT Lookahead (k=10) |
 | **RL** | Learning | PPO (Gymnasium wrapper, 100k steps) |
 
-| Scenario | Arrivals | Deadlines | Trains |
-|----------|----------|-----------|--------|
-| **A** | Uniform | Uniform | 15 |
-| **B** | Uniform | Mixed (tight/loose) | 15 |
-| **C** | Poisson | Uniform | 20 |
-| **D** | Poisson | Mixed | 20 |
+Szenarien: 12 (A–L) – heterogene Ankünfte/Deadlines und Dichten. Beispiele und Factory in `engstellensim/scripts/scenario_utils.py`.
 
 ## Schnellstart
 
@@ -54,7 +49,7 @@ pip install -r requirements.txt
 ### 5-Minuten Demo
 
 ```bash
-# Alle 4 Strategien auf allen 4 Szenarien
+# Alle 4 Strategien 
 python engstellensim/scripts/run_scenarios_abcd.py
 
 # Oder einzeln mit Scenario-Parameter:
