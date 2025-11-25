@@ -46,19 +46,26 @@ source venv/bin/activate  # Linux/macOS
 pip install -r requirements.txt
 ```
 
-### 5-Minuten Demo
+### Kurze Demo
 
 ```bash
-# Alle 4 Strategien 
-python engstellensim/scripts/run_scenarios_abcd.py
+# Greedy Heuristiken (FCFS vs EDD) auf Szenario A
+python engstellensim/scripts/run_greedy.py A
 
-# Oder einzeln mit Scenario-Parameter:
-python engstellensim/scripts/run_greedy.py A     # Szenario A (Baseline)
-python engstellensim/scripts/run_greedy.py B     # Szenario B (Mixed Deadlines)
-python engstellensim/scripts/run_mip.py C        # Szenario C (Poisson)
+# MIP vs Greedy auf Szenario B
+python engstellensim/scripts/run_mip.py B
 
-# Tests ausführen
-pytest engstellensim/tests/ -v
+# Vollständiger Benchmark (alle 12 YAML-Szenarien A–L)
+python engstellensim/scripts/evaluate_all_benchmarks.py
+
+# Einfache Hold-Out Robustheit (Greedy Seeds)
+python engstellensim/scripts/evaluate_holdout_simple.py
+
+# RL Training (optional; benötigt gymnasium + stable-baselines3)
+python engstellensim/scripts/run_rl_train.py
+
+# Tests
+pytest -q
 ```
 
 ## Projektstruktur
@@ -82,17 +89,20 @@ engstellensim/
 │   ├── kpi.py                   # KPI-Berechnung
 │   └── experiments.py           # Experiment-Definitionen
 ├── scripts/
-│   ├── scenario_utils.py        # Central scenario factory (A-D)
-│   ├── run_greedy.py            # Greedy comparison
-│   ├── run_mip.py               # MIP comparison
-│   ├── run_scenarios_abcd.py    # Full comparison (RECOMMENDED)
-│   ├── run_rl_train_extended.py # Multi-seed RL training
-│   └── evaluate_holdout_simple.py # Robustness evaluation
+│   ├── scenario_utils.py        # Programmatic factory (A–H)
+│   ├── run_greedy.py            # FCFS vs EDD KPIs
+│   ├── run_mip.py               # FCFS vs EDD vs MIP
+│   ├── run_full_evaluation.py   # Dispatcher sweep (ausgewählter Satz)
+│   ├── evaluate_all_benchmarks.py # Unified benchmark (A–L via YAML)
+│   ├── run_rl_train.py          # PPO Training Beispiel
+│   └── evaluate_holdout_simple.py # Seed Robustheit (Greedy)
 ├── models/
 │   ├── ppo_agent_extended.zip   # Single-seed trained model
 │   └── ppo_agent_multiseed.zip  # Multi-seed trained model
 └── tests/
-    └── test_env_basic.py        # 15 unit tests (all passing)
+    ├── test_env_basic.py        # Kern-Übergänge & KPIs
+    ├── test_new_dispatchers.py  # Dispatcher Verhalten
+    └── test_yaml_loader.py      # YAML Szenario-Lader
 
 RESULTS.md                  # Complete experimental results
 PHASES_5_3_TO_6.md         # Phase documentation
@@ -117,7 +127,7 @@ while not done:
     train_id = choose_dispatch_decision(obs_dict, waiting_trains)
     obs_dict, reward, done, info = env.step(train_id)
 
-stats = env.compute_stats()  # KPIs: avg_delay, p95, max, etc.
+stats = env.get_completion_stats()  # KPIs: avg_delay, p95, max, etc.
 ```
 
 **State (obs_dict)**:
@@ -223,7 +233,7 @@ MIP:  2.53 (converges to EDD)
 - ✅ **Schlank**: Pure Python, keine SUMO/Flatland
 - ✅ **Fair**: Alle Strategien auf identischem Environment
 - ✅ **Deterministisch**: Reproducible with seed control
-- ✅ **Testbar**: 15 unit tests, all passing
+- ✅ **Testbar**: Pytest Suite (Env + Loader + Dispatcher)
 - ✅ **Dokumentiert**: Comprehensive docstrings
 - ✅ **Produktiv-reif**: Error handling, fallbacks, logging
 
@@ -240,21 +250,19 @@ pytest engstellensim/tests/test_env_basic.py::TestTrainStatusTransitions -v
 pytest --cov=engstellensim engstellensim/tests/
 ```
 
-**Status**: ✅ All 15 tests passing
+**Status**: ✅ Tests lokal bestanden
 
 ## Reproduzierbarkeit
 
-Alle Ergebnisse sind reproduzierbar mit:
+Alle Benchmark-Ergebnisse (A–L, verschiedene Strategien) können mit einem Befehl rekonstruiert werden:
 
 ```bash
-# Genau die im Paper beschriebenen Ergebnisse
-python engstellensim/scripts/run_scenarios_abcd.py
-
-# Mit zufälligen Seeds für Robustheit
-python engstellensim/scripts/evaluate_holdout_simple.py
+python engstellensim/scripts/evaluate_all_benchmarks.py
 ```
 
-Seed-Werte dokumentiert, git history clean.
+Programmatic Szenarien A–H: `scenario_utils.py`.
+Szenarien I–L: ausschließlich YAML-Dateien in `config/scenarios/`.
+Seeds im Code und in Modellen dokumentiert (siehe `models/`).
 
 ## Dependencies
 
@@ -271,6 +279,5 @@ Jeder Ordner in `engstellensim/` enthält ein `ABOUT.md` mit detaillierter Besch
 
 ## AI-Transparenz
 
-Wichtige Teile dieses Projekts wurden mit Unterstützung von Claude Sonnet 4.5 entwickelt. 
-Details siehe `docs/AI_DOCUMENTATION.md`.
+Wichtige Teile dieses Projekts wurden mit Unterstützung von Claude Sonnet 4.5 erstellt. Fachliche Verantwortung, Validierung und Auswahl der Experimente lagen beim Autor. Details zu Prompts und Review in `docs/AI_DOCUMENTATION.md`.
 

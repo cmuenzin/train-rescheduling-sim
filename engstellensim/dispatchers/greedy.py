@@ -21,6 +21,7 @@ KI-Modell: Claude Sonnet 4.5 (Anthropic)
 Manuelle Review: Korrektheit von FCFS und EDD gemäß Scheduling-Theorie verifiziert
 Validierung: Durch 96 Benchmark-Evaluationen getestet
 ─────────────────────────────────────────────────────────────────────────────
+"""
 
 from typing import Optional
 from engstellensim.env.core_env import BottleneckEnv
