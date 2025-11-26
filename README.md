@@ -1,6 +1,6 @@
 # DispatchEnv – Railway Bottleneck Dispatching Simulation
 
-> **Bachelor Thesis Submission Version**  
+> **Bachelor Thesis**  
 > Vergleich von Dispatching-Strategien für Engstellen im Schienenverkehr
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
