@@ -2,7 +2,8 @@
 
 Simulationsumgebung meiner Bachelorarbeit „Kapazitätsmanagement im regionalen
 Schienenverkehr: Ein modellbasierter Optimierungsansatz“ (Rheinische Hochschule
-Köln, Wintersemester 2025/26).
+Köln, Wintersemester 2025/26). Die Arbeit selbst:
+[BachelorThesis_Muenzinger.pdf](docs/BachelorThesis_Muenzinger.pdf).
 
 ## Worum es geht
 
